@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from rest_framework.permissions import AllowAny
 from drf_spectacular.views import (
     SpectacularAPIView,
@@ -12,7 +12,7 @@ from rest_framework_simplejwt.views import (
 )
 urlpatterns = [
     path("admin/", admin.site.urls),
-
+    path("api/", include("organisasi.urls")),
     # API Documentation
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
