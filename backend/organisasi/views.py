@@ -23,6 +23,11 @@ from .serializers import (
     TautanTerkaitSerializer,
 )
 
+from .permissions import (
+    IsAdminOrReadOnly,
+    IsAdminOrCreateOnly,
+)
+
 
 @api_view(["GET"])
 def health_check(request):
@@ -35,33 +40,51 @@ def health_check(request):
 class ProfilViewSet(viewsets.ModelViewSet):
     queryset = Profil.objects.all()
     serializer_class = ProfilSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class PengurusViewSet(viewsets.ModelViewSet):
     queryset = Pengurus.objects.all()
     serializer_class = PengurusSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class ProgramViewSet(viewsets.ModelViewSet):
     queryset = Program.objects.all()
     serializer_class = ProgramSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class BeritaViewSet(viewsets.ModelViewSet):
     queryset = Berita.objects.all()
     serializer_class = BeritaSerializer
+    permission_classes = [IsAdminOrReadOnly]
+
+    def get_queryset(self):
+        queryset = Berita.objects.all()
+
+        if not (
+            self.request.user.is_authenticated
+            and self.request.user.is_staff
+        ):
+            queryset = queryset.filter(status=Berita.Status.PUBLISHED)
+
+        return queryset
 
 
 class AgendaViewSet(viewsets.ModelViewSet):
     queryset = Agenda.objects.all()
     serializer_class = AgendaSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class PesanMasukViewSet(viewsets.ModelViewSet):
     queryset = PesanMasuk.objects.all()
     serializer_class = PesanMasukSerializer
+    permission_classes = [IsAdminOrCreateOnly]
 
 
 class TautanTerkaitViewSet(viewsets.ModelViewSet):
     queryset = TautanTerkait.objects.all()
     serializer_class = TautanTerkaitSerializer
+    permission_classes = [IsAdminOrReadOnly]
