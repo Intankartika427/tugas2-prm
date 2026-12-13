@@ -1,8 +1,9 @@
-
 from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from rest_framework.filters import SearchFilter
 
+from .pagination import BeritaPagination
 from .models import (
     Profil,
     Pengurus,
@@ -59,6 +60,10 @@ class BeritaViewSet(viewsets.ModelViewSet):
     queryset = Berita.objects.all()
     serializer_class = BeritaSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    pagination_class = BeritaPagination
+    filter_backends = [SearchFilter]
+    search_fields = ["judul", "ringkasan"]
 
     def get_queryset(self):
         queryset = Berita.objects.all()

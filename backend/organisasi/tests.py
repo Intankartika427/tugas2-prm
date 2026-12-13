@@ -45,9 +45,9 @@ class APIPermissionTest(APITestCase):
         response = self.client.post("/api/profil/", data)
 
         self.assertEqual(
-    response.status_code,
-    status.HTTP_401_UNAUTHORIZED,
-)
+            response.status_code,
+            status.HTTP_401_UNAUTHORIZED,
+        )
 
     def test_pengunjung_dapat_mengirim_pesan(self):
         data = {
@@ -88,8 +88,11 @@ class APIPermissionTest(APITestCase):
         response = self.client.get("/api/berita/")
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
-        self.assertEqual(response.data[0]["judul"], "Berita Terbit")
+        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(
+            response.data["results"][0]["judul"],
+            "Berita Terbit",
+        )
 
     def test_admin_dapat_melihat_berita_draft(self):
         Berita.objects.create(
@@ -104,8 +107,11 @@ class APIPermissionTest(APITestCase):
         response = self.client.get("/api/berita/")
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data), 1)
-        self.assertEqual(response.data[0]["judul"], "Berita Draft")
+        self.assertEqual(len(response.data["results"]), 1)
+        self.assertEqual(
+            response.data["results"][0]["judul"],
+            "Berita Draft",
+        )
 
     def test_admin_dapat_melihat_pesan_masuk(self):
         PesanMasuk.objects.create(
@@ -121,3 +127,45 @@ class APIPermissionTest(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data), 1)
+
+    def test_pagination_berita_enam_per_halaman(self):
+        for nomor in range(1, 9):
+            Berita.objects.create(
+                judul=f"Berita {nomor}",
+                slug=f"berita-{nomor}",
+                tanggal=date.today(),
+                status=Berita.Status.PUBLISHED,
+            )
+
+        response = self.client.get("/api/berita/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 8)
+        self.assertEqual(len(response.data["results"]), 6)
+        self.assertIsNotNone(response.data["next"])
+
+    def test_pencarian_berita_berdasarkan_judul(self):
+        Berita.objects.create(
+            judul="Kegiatan Pengajian",
+            slug="kegiatan-pengajian",
+            tanggal=date.today(),
+            status=Berita.Status.PUBLISHED,
+        )
+
+        Berita.objects.create(
+            judul="Kegiatan Olahraga",
+            slug="kegiatan-olahraga",
+            tanggal=date.today(),
+            status=Berita.Status.PUBLISHED,
+        )
+
+        response = self.client.get(
+            "/api/berita/?search=Pengajian"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(
+            response.data["results"][0]["judul"],
+            "Kegiatan Pengajian",
+        )
