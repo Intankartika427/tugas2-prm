@@ -1,3 +1,76 @@
-from django.contrib import admin
 
-# Register your models here.
+from django.contrib import admin
+from .models import (
+    Profil,
+    Pengurus,
+    Program,
+    Berita,
+    Agenda,
+    PesanMasuk,
+    TautanTerkait,
+)
+
+
+@admin.register(Profil)
+class ProfilAdmin(admin.ModelAdmin):
+    list_display = ("nama_organisasi", "jenis_organisasi", "organisasi_induk")
+
+
+@admin.register(Pengurus)
+class PengurusAdmin(admin.ModelAdmin):
+    list_display = ("nama", "jabatan", "periode", "urutan")
+    list_display_links = ("nama",)
+    list_editable = ("urutan",)
+    search_fields = ("nama", "jabatan")
+    ordering = ("urutan", "nama")
+
+
+@admin.register(Program)
+class ProgramAdmin(admin.ModelAdmin):
+    list_display = ("nama", "slug", "urutan")
+    list_display_links = ("nama",)
+    list_editable = ("urutan",)
+    search_fields = ("nama", "ringkasan")
+    prepopulated_fields = {"slug": ("nama",)}
+    ordering = ("urutan", "nama")
+
+
+@admin.register(Berita)
+class BeritaAdmin(admin.ModelAdmin):
+    list_display = ("judul", "tanggal", "status")
+    list_filter = ("status", "tanggal")
+    search_fields = ("judul", "ringkasan", "isi")
+    prepopulated_fields = {"slug": ("judul",)}
+    date_hierarchy = "tanggal"
+
+
+@admin.register(Agenda)
+class AgendaAdmin(admin.ModelAdmin):
+    list_display = ("nama", "waktu_mulai", "tempat")
+    list_filter = ("waktu_mulai",)
+    search_fields = ("nama", "tempat", "deskripsi")
+    date_hierarchy = "waktu_mulai"
+
+
+@admin.register(PesanMasuk)
+class PesanMasukAdmin(admin.ModelAdmin):
+    list_display = ("nama", "email", "subjek", "tanggal_kirim", "sudah_dibaca")
+    list_filter = ("sudah_dibaca", "tanggal_kirim")
+    search_fields = ("nama", "email", "subjek", "pesan")
+    date_hierarchy = "tanggal_kirim"
+    readonly_fields = ("nama", "email", "subjek", "pesan", "tanggal_kirim")
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+
+@admin.register(TautanTerkait)
+class TautanTerkaitAdmin(admin.ModelAdmin):
+    list_display = ("nama", "url", "urutan")
+    list_display_links = ("nama",)
+    list_editable = ("urutan",)
+    search_fields = ("nama",)
+    ordering = ("urutan", "nama")
