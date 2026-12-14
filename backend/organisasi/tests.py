@@ -1,12 +1,16 @@
+from django.core.management import call_command
+from .models import Berita, PesanMasuk, Agenda, Program
+from organisasi.management.commands.seed_data import Command as SeedDataCommand
 from datetime import date, timedelta
 from django.utils import timezone
+from django.core.cache import cache
 
 from django.contrib.auth import get_user_model
 
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Berita, PesanMasuk, Agenda
+
 
 
 class HealthCheckTest(APITestCase):
@@ -213,3 +217,84 @@ class AgendaFilterTest(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data), 2)
+
+class PesanMasukThrottleTest(APITestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_pengunjung_dibatasi_lima_pesan_per_jam(self):
+        for nomor in range(5):
+            response = self.client.post(
+                "/api/pesan/",
+                {
+                    "nama": f"Pengunjung {nomor}",
+                    "email": f"pengunjung{nomor}@example.com",
+                    "subjek": "Tes throttling",
+                    "pesan": "Ini pesan untuk pengujian.",
+                },
+                format="json",
+            )
+            self.assertEqual(response.status_code, 201)
+
+        response = self.client.post(
+            "/api/pesan/",
+            {
+                "nama": "Pengunjung keenam",
+                "email": "keenam@example.com",
+                "subjek": "Tes throttling",
+                "pesan": "Pesan keenam.",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 429)
+
+
+class SeedDataTest(APITestCase):
+    def test_perintah_seed_data_dapat_dijalankan(self):
+        call_command("seed_data")
+
+        self.assertEqual(Program.objects.count(), 0)
+
+    def test_seed_items_memperbarui_data_tanpa_duplikat(self):
+        command = SeedDataCommand()
+
+        data_awal = [
+            {
+                "nama": "Program Tes",
+                "slug": "program-tes",
+                "ringkasan": "Ringkasan awal",
+            }
+        ]
+
+        command.seed_items(
+            Program,
+            data_awal,
+            ["slug"],
+            "Program",
+        )
+
+        self.assertEqual(Program.objects.count(), 1)
+
+        data_diperbarui = [
+            {
+                "nama": "Program Tes",
+                "slug": "program-tes",
+                "ringkasan": "Ringkasan diperbarui",
+            }
+        ]
+
+        command.seed_items(
+            Program,
+            data_diperbarui,
+            ["slug"],
+            "Program",
+        )
+
+        self.assertEqual(Program.objects.count(), 1)
+
+        program = Program.objects.get(slug="program-tes")
+        self.assertEqual(
+            program.ringkasan,
+            "Ringkasan diperbarui",
+        )
