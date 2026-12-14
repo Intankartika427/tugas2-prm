@@ -3,6 +3,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.filters import SearchFilter
+from .throttles import PesanMasukThrottle
 
 from .pagination import BeritaPagination
 from .models import (
@@ -101,7 +102,7 @@ class PesanMasukViewSet(viewsets.ModelViewSet):
     queryset = PesanMasuk.objects.all()
     serializer_class = PesanMasukSerializer
     permission_classes = [IsAdminOrCreateOnly]
-
+    throttle_classes = [PesanMasukThrottle]
 
 class TautanTerkaitViewSet(viewsets.ModelViewSet):
     queryset = TautanTerkait.objects.all()
