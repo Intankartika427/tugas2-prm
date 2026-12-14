@@ -54,11 +54,50 @@ class AgendaAdmin(admin.ModelAdmin):
 
 @admin.register(PesanMasuk)
 class PesanMasukAdmin(admin.ModelAdmin):
-    list_display = ("nama", "email", "subjek", "tanggal_kirim", "sudah_dibaca")
+    list_display = (
+        "nama",
+        "email",
+        "subjek",
+        "tanggal_kirim",
+        "sudah_dibaca",
+    )
+
     list_filter = ("sudah_dibaca", "tanggal_kirim")
+
     search_fields = ("nama", "email", "subjek", "pesan")
+
     date_hierarchy = "tanggal_kirim"
-    readonly_fields = ("nama", "email", "subjek", "pesan", "tanggal_kirim")
+
+    readonly_fields = (
+        "nama",
+        "email",
+        "subjek",
+        "pesan",
+        "tanggal_kirim",
+    )
+
+    actions = [
+        "tandai_sudah_dibaca",
+        "tandai_belum_dibaca",
+    ]
+
+    @admin.action(description="Tandai sebagai sudah dibaca")
+    def tandai_sudah_dibaca(self, request, queryset):
+        jumlah = queryset.update(sudah_dibaca=True)
+
+        self.message_user(
+            request,
+            f"{jumlah} pesan berhasil ditandai sudah dibaca.",
+        )
+
+    @admin.action(description="Tandai sebagai belum dibaca")
+    def tandai_belum_dibaca(self, request, queryset):
+        jumlah = queryset.update(sudah_dibaca=False)
+
+        self.message_user(
+            request,
+            f"{jumlah} pesan berhasil ditandai belum dibaca.",
+        )
 
     def has_add_permission(self, request):
         return False
