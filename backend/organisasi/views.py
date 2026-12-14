@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import viewsets
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -81,6 +82,19 @@ class AgendaViewSet(viewsets.ModelViewSet):
     queryset = Agenda.objects.all()
     serializer_class = AgendaSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+    def get_queryset(self):
+        queryset = Agenda.objects.all()
+        waktu = self.request.query_params.get("waktu")
+        sekarang = timezone.now()
+
+        if waktu == "akan_datang":
+            queryset = queryset.filter(waktu_mulai__gte=sekarang)
+
+        elif waktu == "selesai":
+            queryset = queryset.filter(waktu_mulai__lt=sekarang)
+
+        return queryset
 
 
 class PesanMasukViewSet(viewsets.ModelViewSet):

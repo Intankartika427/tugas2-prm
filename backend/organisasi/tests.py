@@ -1,12 +1,12 @@
-
-from datetime import date
+from datetime import date, timedelta
+from django.utils import timezone
 
 from django.contrib.auth import get_user_model
 
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Berita, PesanMasuk
+from .models import Berita, PesanMasuk, Agenda
 
 
 class HealthCheckTest(APITestCase):
@@ -169,3 +169,47 @@ class APIPermissionTest(APITestCase):
             response.data["results"][0]["judul"],
             "Kegiatan Pengajian",
         )
+
+class AgendaFilterTest(APITestCase):
+    def setUp(self):
+        sekarang = timezone.now()
+
+        self.agenda_akan_datang = Agenda.objects.create(
+            nama="Agenda Akan Datang",
+            waktu_mulai=sekarang + timedelta(days=7),
+        )
+
+        self.agenda_selesai = Agenda.objects.create(
+            nama="Agenda Selesai",
+            waktu_mulai=sekarang - timedelta(days=7),
+        )
+
+    def test_filter_agenda_akan_datang(self):
+        response = self.client.get(
+            "/api/agenda/?waktu=akan_datang"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(
+            response.data[0]["nama"],
+            "Agenda Akan Datang",
+        )
+
+    def test_filter_agenda_selesai(self):
+        response = self.client.get(
+            "/api/agenda/?waktu=selesai"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(
+            response.data[0]["nama"],
+            "Agenda Selesai",
+        )
+
+    def test_semua_agenda_tampil_tanpa_filter(self):
+        response = self.client.get("/api/agenda/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 2)
