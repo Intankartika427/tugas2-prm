@@ -8,6 +8,8 @@ from .models import (
     Agenda,
     PesanMasuk,
     TautanTerkait,
+    Banner,
+    Galeri,
 )
 
 
@@ -59,4 +61,15 @@ class PesanMasukSerializer(serializers.ModelSerializer):
 class TautanTerkaitSerializer(serializers.ModelSerializer):
     class Meta:
         model = TautanTerkait
+        fields = "__all__"
+
+class BannerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Banner
+        fields = "__all__"
+
+
+class GaleriSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Galeri
         fields = "__all__"

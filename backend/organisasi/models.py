@@ -164,3 +164,37 @@ class TautanTerkait(models.Model):
         ordering = ["urutan", "nama"]
         verbose_name = "Tautan Terkait"
         verbose_name_plural = "Tautan Terkait"
+
+
+
+class Banner(models.Model):
+    judul = models.CharField(max_length=200, blank=True)
+    deskripsi = models.TextField(blank=True)
+    gambar = models.ImageField(upload_to="banner/")
+    urutan = models.PositiveIntegerField(default=0)
+    aktif = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.judul or f"Banner {self.pk}"
+
+    class Meta:
+        ordering = ["urutan", "id"]
+        verbose_name = "Banner Beranda"
+        verbose_name_plural = "Banner Beranda"
+
+
+class Galeri(models.Model):
+    judul = models.CharField(max_length=200)
+    keterangan = models.TextField(blank=True)
+    gambar = models.ImageField(upload_to="galeri/")
+    tanggal = models.DateField(blank=True, null=True)
+    urutan = models.PositiveIntegerField(default=0)
+    aktif = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.judul
+
+    class Meta:
+        ordering = ["urutan", "-id"]
+        verbose_name = "Foto Galeri"
+        verbose_name_plural = "Galeri Foto"

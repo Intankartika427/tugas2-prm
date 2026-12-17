@@ -13,7 +13,8 @@ router.register("berita", views.BeritaViewSet)
 router.register("agenda", views.AgendaViewSet)
 router.register("pesan", views.PesanMasukViewSet)
 router.register("tautan", views.TautanTerkaitViewSet)
-
+router.register("banner", views.BannerViewSet)
+router.register("galeri", views.GaleriViewSet)
 
 urlpatterns = [
     path("health/", views.health_check, name="health-check"),

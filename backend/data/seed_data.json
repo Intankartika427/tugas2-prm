@@ -1,8 +1,11 @@
+
 {
   "profil": null,
   "pengurus": [],
   "program": [],
   "berita": [],
   "agenda": [],
-  "tautan_terkait": []
+  "tautan_terkait": [],
+  "banner": [],
+  "galeri": []
 }

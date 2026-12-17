@@ -8,6 +8,8 @@ from .models import (
     Agenda,
     PesanMasuk,
     TautanTerkait,
+    Banner,
+    Galeri,
 )
 
 
@@ -113,3 +115,19 @@ class TautanTerkaitAdmin(admin.ModelAdmin):
     list_editable = ("urutan",)
     search_fields = ("nama",)
     ordering = ("urutan", "nama")
+
+@admin.register(Banner)
+class BannerAdmin(admin.ModelAdmin):
+    list_display = ("judul", "urutan", "aktif")
+    list_editable = ("urutan", "aktif")
+    search_fields = ("judul", "deskripsi")
+    ordering = ("urutan", "id")
+
+
+@admin.register(Galeri)
+class GaleriAdmin(admin.ModelAdmin):
+    list_display = ("judul", "tanggal", "urutan", "aktif")
+    list_editable = ("urutan", "aktif")
+    list_filter = ("aktif", "tanggal")
+    search_fields = ("judul", "keterangan")
+    ordering = ("urutan", "-id")

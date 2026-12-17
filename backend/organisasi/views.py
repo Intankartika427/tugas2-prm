@@ -14,6 +14,8 @@ from .models import (
     Agenda,
     PesanMasuk,
     TautanTerkait,
+    Banner,
+    Galeri,
 )
 
 from .serializers import (
@@ -24,6 +26,8 @@ from .serializers import (
     AgendaSerializer,
     PesanMasukSerializer,
     TautanTerkaitSerializer,
+    BannerSerializer,
+    GaleriSerializer,
 )
 
 from .permissions import (
@@ -108,3 +112,12 @@ class TautanTerkaitViewSet(viewsets.ModelViewSet):
     queryset = TautanTerkait.objects.all()
     serializer_class = TautanTerkaitSerializer
     permission_classes = [IsAdminOrReadOnly]
+
+class BannerViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Banner.objects.filter(aktif=True)
+    serializer_class = BannerSerializer
+
+
+class GaleriViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Galeri.objects.filter(aktif=True)
+    serializer_class = GaleriSerializer
