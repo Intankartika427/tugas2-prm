@@ -1,6 +1,6 @@
-
 from django.db import models
-
+from django.core.exceptions import ValidationError
+from django.utils.text import slugify
 
 class Profil(models.Model):
     nama_organisasi = models.CharField(max_length=200)
@@ -33,6 +33,10 @@ class Profil(models.Model):
     statistik_3_label = models.CharField(max_length=100, blank=True)
     statistik_3_nilai = models.CharField(max_length=100, blank=True)
 
+    def save(self, *args, **kwargs):
+        if not self.pk and Profil.objects.exists():
+            raise ValidationError("Profil organisasi hanya boleh memiliki satu data.")
+        super().save(*args, **kwargs)
     def __str__(self):
         return self.nama_organisasi
 
@@ -62,7 +66,7 @@ class Pengurus(models.Model):
 
 class Program(models.Model):
     nama = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=220, unique=True)
+    slug = models.SlugField(max_length=220, unique=True, blank=True)
     ringkasan = models.CharField(max_length=255, blank=True)
     deskripsi = models.TextField(blank=True)
     gambar = models.ImageField(
@@ -72,6 +76,19 @@ class Program(models.Model):
     )
     urutan = models.PositiveIntegerField(default=0)
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.nama) or "program"
+            self.slug = base_slug[:220]
+
+            counter = 1
+            while Program.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+                suffix = f"-{counter}"
+                self.slug = f"{base_slug[:220 - len(suffix)]}{suffix}"
+                counter += 1
+
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.nama
 
@@ -80,13 +97,33 @@ class Program(models.Model):
         verbose_name = "Program"
         verbose_name_plural = "Program"
 
+class BeritaQuerySet(models.QuerySet):
+    def published(self):
+        return self.filter(status=Berita.Status.PUBLISHED)
+
+    def drafts(self):
+        return self.filter(status=Berita.Status.DRAFT)
+
+
+class BeritaManager(models.Manager):
+    def get_queryset(self):
+        return BeritaQuerySet(self.model, using=self._db)
+
+    def published(self):
+        return self.get_queryset().published()
+
+    def drafts(self):
+        return self.get_queryset().drafts()
+
 class Berita(models.Model):
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
+    
+    objects = BeritaManager()
 
     judul = models.CharField(max_length=255)
-    slug = models.SlugField(max_length=280, unique=True)
+    slug = models.SlugField(max_length=280, unique=True, blank=True)
     ringkasan = models.TextField(blank=True)
     isi = models.TextField(blank=True)
     foto_sampul = models.ImageField(
@@ -103,6 +140,19 @@ class Berita(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.judul) or "berita"
+            self.slug = base_slug[:280]
+
+            counter = 1
+            while Berita.objects.filter(slug=self.slug).exclude(pk=self.pk).exists():
+                suffix = f"-{counter}"
+                self.slug = f"{base_slug[:280 - len(suffix)]}{suffix}"
+                counter += 1
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.judul

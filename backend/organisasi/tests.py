@@ -1,5 +1,7 @@
+from django.contrib.admin.sites import AdminSite
+from organisasi.admin import ProfilAdmin
 from django.core.management import call_command
-from .models import Berita, PesanMasuk, Agenda, Program
+from .models import Berita, PesanMasuk, Agenda, Program, Profil
 from organisasi.management.commands.seed_data import Command as SeedDataCommand
 from datetime import date, timedelta
 from django.utils import timezone
@@ -34,12 +36,23 @@ class APIPermissionTest(APITestCase):
             password="password123",
             is_staff=True,
         )
+        self.user_biasa = User.objects.create_user(
+            username="user_test",
+            password="password123",
+            is_staff=False,
+        )
 
     def test_pengunjung_dapat_melihat_profil(self):
+        Profil.objects.create(
+            nama_organisasi="PRM Palur Utara",
+            jenis_organisasi="PRM",
+        )
+
         response = self.client.get("/api/profil/")
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-
+        self.assertEqual(response.data["nama_organisasi"], "PRM Palur Utara")
+        self.assertIsInstance(response.data, dict)
     def test_pengunjung_tidak_dapat_menambahkan_profil(self):
         data = {
             "nama_organisasi": "PRM Palur Utara",
@@ -174,6 +187,210 @@ class APIPermissionTest(APITestCase):
             "Kegiatan Pengajian",
         )
 
+    
+    def test_pengunjung_tidak_melihat_berita_mendatang(self):
+        Berita.objects.create(
+            judul="Berita Mendatang",
+            slug="berita-mendatang",
+            tanggal=date.today() + timedelta(days=7),
+            status=Berita.Status.PUBLISHED,
+        )
+
+        response = self.client.get("/api/berita/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
+
+    def test_detail_berita_terbit_dapat_diakses_dengan_slug(self):
+        Berita.objects.create(
+            judul="Berita Terbit",
+            slug="berita-terbit",
+            tanggal=date.today(),
+            status=Berita.Status.PUBLISHED,
+        )
+
+        response = self.client.get("/api/berita/berita-terbit/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["slug"], "berita-terbit")
+
+    def test_detail_berita_draft_menghasilkan_404(self):
+        Berita.objects.create(
+            judul="Berita Draft",
+            slug="berita-draft",
+            tanggal=date.today(),
+            status=Berita.Status.DRAFT,
+        )
+
+        response = self.client.get("/api/berita/berita-draft/")
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_detail_berita_mendatang_menghasilkan_404(self):
+        Berita.objects.create(
+            judul="Berita Mendatang",
+            slug="berita-mendatang",
+            tanggal=date.today() + timedelta(days=7),
+            status=Berita.Status.PUBLISHED,
+        )
+
+        response = self.client.get("/api/berita/berita-mendatang/")
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_pencarian_berita_berdasarkan_isi(self):
+        Berita.objects.create(
+            judul="Berita Kegiatan",
+            slug="berita-kegiatan",
+            isi="Pelaksanaan pengajian rutin warga.",
+            tanggal=date.today(),
+            status=Berita.Status.PUBLISHED,
+        )
+
+        response = self.client.get("/api/berita/?search=pengajian")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(
+            response.data["results"][0]["slug"],
+            "berita-kegiatan",
+        )
+
+
+    def test_profil_hanya_boleh_satu_data(self):
+        Profil.objects.create(
+            nama_organisasi="PRM Palur Utara",
+            jenis_organisasi="PRM",
+        )
+
+        with self.assertRaises(Exception):
+            Profil.objects.create(
+                nama_organisasi="Profil Kedua",
+                jenis_organisasi="PRM",
+            )
+
+        self.assertEqual(Profil.objects.count(), 1)
+
+    def test_admin_tidak_bisa_menambahkan_profil_kedua(self):
+        Profil.objects.create(
+            nama_organisasi="PRM Palur Utara",
+            jenis_organisasi="PRM",
+        )
+
+        profil_admin = ProfilAdmin(Profil, AdminSite())
+
+        self.assertFalse(profil_admin.has_add_permission(
+            self.admin
+        ))
+
+    def test_admin_tidak_bisa_menghapus_profil(self):
+        profil = Profil.objects.create(
+            nama_organisasi="PRM Palur Utara",
+            jenis_organisasi="PRM",
+        )
+
+        profil_admin = ProfilAdmin(Profil, AdminSite())
+
+        self.assertFalse(profil_admin.has_delete_permission(
+            self.admin,
+            profil,
+        ))
+    def test_detail_layanan_dapat_diakses_dengan_slug(self):
+        Program.objects.create(
+            nama="Pengajian Rutin",
+            slug="pengajian-rutin",
+        )
+
+        response = self.client.get("/api/layanan/pengajian-rutin/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["slug"], "pengajian-rutin")
+
+
+    def test_kelola_berita_tanpa_login_mendapat_401(self):
+        response = self.client.get("/api/kelola/berita/")
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_kelola_berita_user_biasa_mendapat_403(self):
+        self.client.force_authenticate(user=self.user_biasa)
+
+        response = self.client.get("/api/kelola/berita/")
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_staff_dapat_membuat_berita(self):
+        self.client.force_authenticate(user=self.admin)
+
+        data = {
+            "judul": "Berita dari Staff",
+            "ringkasan": "Berita percobaan",
+            "isi": "Isi berita percobaan.",
+            "tanggal": date.today().isoformat(),
+            "status": Berita.Status.PUBLISHED,
+        }
+
+        response = self.client.post(
+            "/api/kelola/berita/",
+            data,
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Berita.objects.count(), 1)
+
+    def test_staff_dapat_menandai_pesan_sudah_dibaca(self):
+        pesan = PesanMasuk.objects.create(
+            nama="Pengunjung",
+            email="pengunjung@example.com",
+            subjek="Pertanyaan",
+            pesan="Saya ingin bertanya.",
+        )
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.patch(
+            f"/api/kelola/pesan/{pesan.pk}/",
+            {"sudah_dibaca": True},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        pesan.refresh_from_db()
+        self.assertTrue(pesan.sudah_dibaca)
+
+    def test_login_mendapatkan_token_jwt(self):
+        response = self.client.post(
+            "/api/auth/token/",
+            {
+                "username": "admin_test",
+                "password": "password123",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn("access", response.data)
+        self.assertIn("refresh", response.data)
+
+    def test_refresh_token_jwt(self):
+        login_response = self.client.post(
+            "/api/auth/token/",
+            {
+                "username": "admin_test",
+                "password": "password123",
+            },
+            format="json",
+        )
+
+        refresh_response = self.client.post(
+            "/api/auth/token/refresh/",
+            {"refresh": login_response.data["refresh"]},
+            format="json",
+        )
+
+        self.assertEqual(refresh_response.status_code, status.HTTP_200_OK)
+        self.assertIn("access", refresh_response.data)
+
 class AgendaFilterTest(APITestCase):
     def setUp(self):
         sekarang = timezone.now()
@@ -190,7 +407,7 @@ class AgendaFilterTest(APITestCase):
 
     def test_filter_agenda_akan_datang(self):
         response = self.client.get(
-            "/api/agenda/?waktu=akan_datang"
+            "/api/agenda/?waktu=akan-datang"
         )
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -249,6 +466,23 @@ class PesanMasukThrottleTest(APITestCase):
 
         self.assertEqual(response.status_code, 429)
 
+    def test_pengunjung_tidak_bisa_mengirim_status_sudah_dibaca(self):
+        jumlah_sebelum = PesanMasuk.objects.count()
+
+        response = self.client.post(
+            "/api/pesan/",
+            {
+                "nama": "Pengunjung",
+                "email": "pengunjung@example.com",
+                "subjek": "Tes pesan",
+                "pesan": "Ini pesan percobaan.",
+                "sudah_dibaca": True,
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(PesanMasuk.objects.count(), jumlah_sebelum)
 
 class SeedDataTest(APITestCase):
     def test_perintah_seed_data_dapat_dijalankan(self):
