@@ -12,11 +12,19 @@ from .models import (
     Galeri,
 )
 
+admin.site.site_header = "Admin PRM Palur Utara"
+admin.site.site_title = "PRM Palur Utara"
+admin.site.index_title = "Pengelolaan Website PRM Palur Utara"
 
 @admin.register(Profil)
 class ProfilAdmin(admin.ModelAdmin):
     list_display = ("nama_organisasi", "jenis_organisasi", "organisasi_induk")
 
+    def has_add_permission(self, request):
+        return not Profil.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 @admin.register(Pengurus)
 class PengurusAdmin(admin.ModelAdmin):
@@ -76,6 +84,7 @@ class PesanMasukAdmin(admin.ModelAdmin):
         "subjek",
         "pesan",
         "tanggal_kirim",
+        "sudah_dibaca",
     )
 
     actions = [

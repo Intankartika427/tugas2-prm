@@ -4,6 +4,8 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.filters import SearchFilter
 from .throttles import PesanMasukThrottle
+from django.shortcuts import get_object_or_404
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 
 from .pagination import BeritaPagination
 from .models import (
@@ -49,6 +51,11 @@ class ProfilViewSet(viewsets.ModelViewSet):
     serializer_class = ProfilSerializer
     permission_classes = [IsAdminOrReadOnly]
 
+    def list(self, request, *args, **kwargs):
+        profil = get_object_or_404(Profil.objects.all().order_by("pk")[:1])
+        serializer = self.get_serializer(profil)
+        return Response(serializer.data)
+
 
 class PengurusViewSet(viewsets.ModelViewSet):
     queryset = Pengurus.objects.all()
@@ -60,7 +67,7 @@ class ProgramViewSet(viewsets.ModelViewSet):
     queryset = Program.objects.all()
     serializer_class = ProgramSerializer
     permission_classes = [IsAdminOrReadOnly]
-
+    lookup_field = "slug"
 
 class BeritaViewSet(viewsets.ModelViewSet):
     queryset = Berita.objects.all()
@@ -69,19 +76,18 @@ class BeritaViewSet(viewsets.ModelViewSet):
 
     pagination_class = BeritaPagination
     filter_backends = [SearchFilter]
-    search_fields = ["judul", "ringkasan"]
+    search_fields = ["judul", "isi"]
+    lookup_field = "slug"
 
     def get_queryset(self):
-        queryset = Berita.objects.all()
+        user = self.request.user
 
-        if not (
-            self.request.user.is_authenticated
-            and self.request.user.is_staff
-        ):
-            queryset = queryset.filter(status=Berita.Status.PUBLISHED)
+        if user.is_authenticated and user.is_staff:
+            return Berita.objects.all()
 
-        return queryset
-
+        return Berita.objects.published().filter(
+            tanggal__lte=timezone.localdate()
+        )
 
 class AgendaViewSet(viewsets.ModelViewSet):
     queryset = Agenda.objects.all()
@@ -93,15 +99,18 @@ class AgendaViewSet(viewsets.ModelViewSet):
         waktu = self.request.query_params.get("waktu")
         sekarang = timezone.now()
 
-        if waktu == "akan_datang":
-            queryset = queryset.filter(waktu_mulai__gte=sekarang)
+        if waktu == "akan-datang":
+            return queryset.filter(
+                waktu_mulai__gte=sekarang
+            ).order_by("waktu_mulai")
 
         elif waktu == "selesai":
-            queryset = queryset.filter(waktu_mulai__lt=sekarang)
+            return queryset.filter(
+                waktu_mulai__lt=sekarang
+            ).order_by("-waktu_mulai")
 
         return queryset
-
-
+    
 class PesanMasukViewSet(viewsets.ModelViewSet):
     queryset = PesanMasuk.objects.all()
     serializer_class = PesanMasukSerializer
@@ -121,3 +130,15 @@ class BannerViewSet(viewsets.ReadOnlyModelViewSet):
 class GaleriViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Galeri.objects.filter(aktif=True)
     serializer_class = GaleriSerializer
+
+class KelolaBeritaViewSet(viewsets.ModelViewSet):
+    queryset = Berita.objects.all()
+    serializer_class = BeritaSerializer
+    permission_classes = [IsAuthenticated, IsAdminUser]
+    lookup_field = "slug"
+
+
+class KelolaPesanViewSet(viewsets.ModelViewSet):
+    queryset = PesanMasuk.objects.all()
+    serializer_class = PesanMasukSerializer
+    permission_classes = [IsAuthenticated, IsAdminUser]

@@ -97,10 +97,30 @@ class Program(models.Model):
         verbose_name = "Program"
         verbose_name_plural = "Program"
 
+class BeritaQuerySet(models.QuerySet):
+    def published(self):
+        return self.filter(status=Berita.Status.PUBLISHED)
+
+    def drafts(self):
+        return self.filter(status=Berita.Status.DRAFT)
+
+
+class BeritaManager(models.Manager):
+    def get_queryset(self):
+        return BeritaQuerySet(self.model, using=self._db)
+
+    def published(self):
+        return self.get_queryset().published()
+
+    def drafts(self):
+        return self.get_queryset().drafts()
+
 class Berita(models.Model):
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
+    
+    objects = BeritaManager()
 
     judul = models.CharField(max_length=255)
     slug = models.SlugField(max_length=280, unique=True, blank=True)
