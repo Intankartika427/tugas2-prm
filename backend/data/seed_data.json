@@ -20,190 +20,444 @@
     "statistik_3_label": "Tahun Berdiri",
     "statistik_3_nilai": "1970"
   },
-
   "pengurus": [
-  {
-    "nama": "H. Waluyo, S.Pd, M.Pd",
-    "jabatan": "Ketua",
-    "periode": "2022-2027",
-    "foto": "pengurus/Foto Ketua PRM Palur Utara.jpeg",
-    "urutan": 1
-  },
-  {
-    "nama": "Jahid Bahruddin, S.Kom, S.Ag, M.Pd",
-    "jabatan": "Sekretaris",
-    "periode": "2022-2027",
-    "foto": "pengurus/Foto Sekretaris PRM Palur Utara.jpeg",
-    "urutan": 2
-  },
-  {
-    "nama": "Andi Yulianto, A.Md",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 3
-  },
-  {
-    "nama": "HM Bambang Santoso, ST, MT",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 4
-  },
-  {
-    "nama": "Yuwanto, BSc",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 5
-  },
-  {
-    "nama": "Sahid Wagimin, S. Ag",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 6
-  },
-  {
-    "nama": "Giyarto",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 7
-  },
-  {
-    "nama": "Bukhori Abdul Manaf",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 8
-  },
-  {
-    "nama": "Abdur Rohman",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 9
-  },
-  {
-    "nama": "Ahmad Syarif Munawar",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 10
-  },
-  {
-    "nama": "Harsono, S.Pd",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 11
-  },
-  {
-    "nama": "Mulyono",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 12
-  },
-  {
-    "nama": "Widya Akbar Pratama",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 13
-  },
-  {
-    "nama": "Listyanto Eko Putro, S.Pd. I, M.Pd",
-    "jabatan": "Anggota",
-    "periode": "2022-2027",
-    "foto": "",
-    "urutan": 14
-  }
-],
-
+    {
+      "nama": "H. Waluyo, S.Pd, M.Pd",
+      "jabatan": "Ketua",
+      "periode": "2022-2027",
+      "foto": "pengurus/Foto Ketua PRM Palur Utara.jpeg",
+      "urutan": 1
+    },
+    {
+      "nama": "Jahid Bahruddin, S.Kom, S.Ag, M.Pd",
+      "jabatan": "Sekretaris",
+      "periode": "2022-2027",
+      "foto": "pengurus/Foto Sekretaris PRM Palur Utara.jpeg",
+      "urutan": 2
+    },
+    {
+      "nama": "Andi Yulianto, A.Md",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 3
+    },
+    {
+      "nama": "HM Bambang Santoso, ST, MT",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 4
+    },
+    {
+      "nama": "Yuwanto, BSc",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 5
+    },
+    {
+      "nama": "Sahid Wagimin, S. Ag",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 6
+    },
+    {
+      "nama": "Giyarto",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 7
+    },
+    {
+      "nama": "Bukhori Abdul Manaf",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 8
+    },
+    {
+      "nama": "Abdur Rohman",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 9
+    },
+    {
+      "nama": "Ahmad Syarif Munawar",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 10
+    },
+    {
+      "nama": "Harsono, S.Pd",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 11
+    },
+    {
+      "nama": "Mulyono",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 12
+    },
+    {
+      "nama": "Widya Akbar Pratama",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 13
+    },
+    {
+      "nama": "Listyanto Eko Putro, S.Pd. I, M.Pd",
+      "jabatan": "Anggota",
+      "periode": "2022-2027",
+      "foto": "",
+      "urutan": 14
+    }
+  ],
   "program": [
-  {
-    "nama": "Pengajian Rutin setiap Ahad Kedua",
-    "ringkasan": "Kegiatan pengajian rutin yang diselenggarakan setiap Ahad kedua.",
-    "deskripsi": "Pengajian Rutin setiap Ahad Kedua merupakan kegiatan keagamaan PRM Palur Utara yang menjadi bagian dari aktivitas pembinaan keislaman dan kajian bersama.",
-    "gambar": "program/Program Pengajian Rutin setiap Ahad Kedua.jpeg",
+    {
+      "nama": "Pengajian Rutin setiap Ahad Kedua",
+      "ringkasan": "Kegiatan pengajian rutin yang diselenggarakan setiap Ahad kedua.",
+      "deskripsi": "Pengajian Rutin setiap Ahad Kedua merupakan kegiatan keagamaan PRM Palur Utara yang menjadi bagian dari aktivitas pembinaan keislaman dan kajian bersama.",
+      "gambar": "program/Program Pengajian Rutin setiap Ahad Kedua.jpeg",
+      "urutan": 1
+    },
+    {
+      "nama": "Tarling",
+      "ringkasan": "Kegiatan tarawih keliling yang dilaksanakan dalam rangkaian aktivitas Ramadhan.",
+      "deskripsi": "Tarling atau tarawih keliling merupakan kegiatan keagamaan PRM Palur Utara yang dilaksanakan dengan mengunjungi masjid-masjid di lingkungan sekitar.",
+      "gambar": "program/Program Tarling.jpeg",
+      "urutan": 2
+    },
+    {
+      "nama": "Rapat Rutin Pengurus",
+      "ringkasan": "Kegiatan pertemuan rutin pengurus PRM Palur Utara.",
+      "deskripsi": "Rapat Rutin Pengurus merupakan kegiatan pertemuan pengurus PRM Palur Utara untuk membahas berbagai hal yang berkaitan dengan organisasi dan kegiatan kepengurusan.",
+      "gambar": "program/Program Rapat Rutin Pengurus.jpeg",
+      "urutan": 3
+    },
+    {
+      "nama": "Sholat Istisqo",
+      "ringkasan": "Kegiatan sholat Istisqo sebagai bentuk ikhtiar dan doa memohon turunnya hujan kepada Allah SWT.",
+      "deskripsi": "Sholat Istisqo merupakan kegiatan ibadah yang dilaksanakan sebagai bentuk doa dan permohonan kepada Allah SWT agar diturunkan hujan.",
+      "gambar": "program/Program sholat Istisqo .jpeg",
+      "urutan": 4
+    },
+    {
+      "nama": "Sholat Idul Fitri",
+      "ringkasan": "Kegiatan pelaksanaan sholat Idul Fitri bersama masyarakat.",
+      "deskripsi": "Sholat Idul Fitri merupakan kegiatan ibadah PRM Palur Utara dalam rangka menyambut Hari Raya Idul Fitri bersama masyarakat.",
+      "gambar": "program/Program Shalat Idul Fitri.jpg",
+      "urutan": 5
+    },
+    {
+      "nama": "Sholat Idul Adha",
+      "ringkasan": "Kegiatan pelaksanaan sholat Idul Adha bersama masyarakat.",
+      "deskripsi": "Sholat Idul Adha merupakan kegiatan ibadah PRM Palur Utara dalam rangka memperingati Hari Raya Idul Adha bersama masyarakat.",
+      "gambar": "program/Program Sholat Idul Adha.jpeg",
+      "urutan": 6
+    }
+  ],
+  "berita": [
+    {
+      "judul": "PRM Palur Utara Mengikuti Kegiatan Lomba Dalam Rangka Milad Muhammadiyah",
+      "ringkasan": "PRM Palur Utara turut berpartisipasi dalam kegiatan lomba untuk memeriahkan peringatan Milad Muhammadiyah. Kegiatan ini menjadi salah satu bentuk partisipasi dan semangat kebersamaan dalam lingkungan Muhammadiyah.",
+      "isi": "Dalam rangka memperingati Milad Muhammadiyah, PRM Palur Utara turut berpartisipasi dalam kegiatan perlombaan yang diselenggarakan untuk memeriahkan momentum tersebut. Keikutsertaan ini menjadi salah satu bentuk dukungan terhadap berbagai kegiatan yang dilaksanakan dalam rangka memperingati perjalanan dan kontribusi Muhammadiyah bagi masyarakat.\n\nPeringatan Milad Muhammadiyah merupakan momentum untuk mengenang perjalanan organisasi Muhammadiyah dalam mengembangkan dakwah Islam, pendidikan, kesehatan, serta berbagai bidang sosial kemasyarakatan. Berbagai kegiatan yang diselenggarakan dalam peringatan ini juga menjadi sarana untuk mempererat hubungan dan kebersamaan antarwarga Muhammadiyah.\n\nPartisipasi PRM Palur Utara dalam kegiatan lomba tersebut mencerminkan semangat kebersamaan dan keaktifan dalam mengikuti kegiatan organisasi. Melalui kegiatan seperti ini, diharapkan hubungan silaturahmi antaranggota dan warga Muhammadiyah dapat terus terjalin dengan baik.\n\nKeikutsertaan dalam kegiatan Milad Muhammadiyah juga menjadi pengingat bahwa semangat bermuhammadiyah tidak hanya diwujudkan melalui kegiatan dakwah dan ibadah, tetapi juga melalui kebersamaan, partisipasi, dan kontribusi positif dalam kehidupan bermasyarakat.",
+      "foto_sampul": "berita/Lomba Milad Muhammadiyah.jpeg",
+      "tanggal": "2026-12-19",
+      "status": "published"
+    },
+    {
+      "judul": "PRM Palur Utara Melakukan Kegiatan Penyerahan Tanah Wakaf di KUA Mojolaban",
+      "ringkasan": "PRM Palur Utara melaksanakan kegiatan penyerahan tanah wakaf di KUA Mojolaban. Wakaf merupakan salah satu bentuk amal jariyah yang memiliki manfaat jangka panjang bagi kepentingan umat dan masyarakat.",
+      "isi": "PRM Palur Utara melakukan kegiatan penyerahan tanah wakaf di Kantor Urusan Agama (KUA) Mojolaban. Kegiatan ini berkaitan dengan wakaf, salah satu bentuk amal dalam Islam yang memiliki nilai manfaat bagi kepentingan umat dan masyarakat.\n\nWakaf merupakan penyerahan sebagian harta benda untuk dimanfaatkan bagi kepentingan ibadah maupun kesejahteraan umum sesuai dengan ketentuan syariat Islam dan peraturan yang berlaku. Harta yang telah diwakafkan diharapkan dapat memberikan manfaat secara berkelanjutan bagi orang banyak.\n\nDalam kehidupan bermasyarakat, wakaf mempunyai peran penting dalam mendukung berbagai kegiatan sosial dan keagamaan. Tanah wakaf, misalnya, dapat dimanfaatkan untuk kepentingan fasilitas ibadah, pendidikan, serta kegiatan lain yang memberikan manfaat bagi masyarakat sesuai dengan peruntukannya.\n\nWakaf juga dikenal sebagai salah satu bentuk amal jariyah. Artinya, manfaat dari harta yang diwakafkan diharapkan terus mengalir selama harta tersebut digunakan untuk kebaikan. Oleh karena itu, pelaksanaan wakaf memerlukan perhatian terhadap kejelasan peruntukan dan pengelolaannya agar manfaatnya dapat dirasakan secara berkelanjutan.\n\nMelalui kegiatan penyerahan tanah wakaf di KUA Mojolaban ini, PRM Palur Utara turut berpartisipasi dalam kegiatan yang berkaitan dengan pengelolaan dan pemanfaatan wakaf. Semoga tanah yang diwakafkan dapat memberikan manfaat bagi umat serta menjadi amal kebaikan yang pahalanya terus mengalir.",
+      "foto_sampul": "berita/Ikrar tanah wakaf dari Bapak sutris di KUA mojolaban.jpeg",
+      "tanggal": "2026-12-19",
+      "status": "published"
+    },
+    {
+      "judul": "PRM Palur Utara Melakukan Kegiatan Sholat Istisqo untuk Memohon Turunnya Hujan kepada Allah SWT",
+      "ringkasan": "PRM Palur Utara melaksanakan kegiatan Sholat Istisqo sebagai bentuk ikhtiar dan doa bersama untuk memohon turunnya hujan kepada Allah SWT.",
+      "isi": "PRM Palur Utara melaksanakan kegiatan Sholat Istisqo sebagai bentuk ikhtiar dan doa kepada Allah SWT untuk memohon turunnya hujan. Kegiatan ini merupakan salah satu bentuk ibadah yang dilakukan oleh umat Islam ketika membutuhkan hujan dan memohon pertolongan Allah SWT.\n\nSholat Istisqo adalah sholat sunnah yang dilaksanakan untuk memohon kepada Allah SWT agar menurunkan hujan. Ibadah ini mengajarkan umat Islam untuk menyadari bahwa segala sesuatu yang terjadi di alam semesta berada dalam kekuasaan Allah SWT. Ketika menghadapi kondisi kekeringan atau kekurangan air, umat Islam dianjurkan untuk berdoa dan memohon pertolongan-Nya.\n\nPelaksanaan Sholat Istisqo bukan hanya menjadi bentuk permohonan turunnya hujan, tetapi juga menjadi pengingat bagi umat Islam untuk senantiasa mendekatkan diri kepada Allah SWT. Melalui ibadah ini, umat diajak untuk memperbanyak doa, memohon ampunan, serta meningkatkan keimanan dan ketakwaan.\n\nAir merupakan salah satu kebutuhan penting bagi kehidupan manusia dan makhluk hidup lainnya. Ketersediaan air berpengaruh terhadap berbagai aktivitas masyarakat, termasuk kebutuhan rumah tangga, pertanian, dan lingkungan. Oleh karena itu, hujan menjadi salah satu nikmat Allah SWT yang patut disyukuri.\n\nMelalui kegiatan Sholat Istisqo ini, PRM Palur Utara mengajak umat untuk senantiasa berdoa dan berserah diri kepada Allah SWT. Semoga doa yang dipanjatkan dikabulkan, hujan dapat diturunkan, dan masyarakat senantiasa diberikan keberkahan serta kemudahan dalam menjalani kehidupan.",
+      "foto_sampul": "berita/Sholat Istisqo.jpeg",
+      "tanggal": "2026-12-19",
+      "status": "published"
+    },
+    {
+      "judul": "PRM Palur Utara Gelar Kegiatan Shalat Idul Fitri di Lapangan SD Muhammadiyah Palur",
+      "ringkasan": "PRM Palur Utara menyelenggarakan kegiatan Shalat Idul Fitri di Lapangan SD Muhammadiyah Palur sebagai bagian dari pelaksanaan ibadah Hari Raya Idul Fitri bersama masyarakat.",
+      "isi": "Dalam rangka menyambut Hari Raya Idul Fitri, PRM Palur Utara menggelar kegiatan Shalat Idul Fitri yang bertempat di Lapangan SD Muhammadiyah Palur. Kegiatan ini menjadi bagian dari pelaksanaan ibadah umat Islam setelah menjalani bulan suci Ramadan.\n\nHari Raya Idul Fitri merupakan momentum istimewa bagi umat Islam setelah menyelesaikan ibadah puasa selama bulan Ramadan. Selain menjadi hari kemenangan, Idul Fitri juga menjadi kesempatan untuk meningkatkan rasa syukur kepada Allah SWT, mempererat tali silaturahmi, serta saling memaafkan.\n\nPelaksanaan Shalat Idul Fitri secara berjamaah memberikan kesempatan bagi masyarakat untuk berkumpul dan melaksanakan ibadah bersama. Melalui kegiatan ini, nilai kebersamaan dan persaudaraan di tengah masyarakat dapat terus dijaga dan diperkuat.\n\nKegiatan Shalat Idul Fitri yang diselenggarakan PRM Palur Utara di Lapangan SD Muhammadiyah Palur menjadi salah satu bentuk kegiatan keagamaan dalam lingkungan organisasi. Berdasarkan informasi kegiatan, Ustadz Ali Sofyan, S.Ag bertugas sebagai imam dan khatib dalam pelaksanaan Shalat Idul Fitri tersebut.\n\nSemoga momentum Hari Raya Idul Fitri dapat menjadi sarana untuk memperkuat keimanan, meningkatkan kepedulian terhadap sesama, serta menjaga hubungan baik antarwarga. Semangat kebersamaan dan persaudaraan diharapkan terus tumbuh dalam kehidupan masyarakat Palur Utara.",
+      "foto_sampul": "berita/Shalat Idul Fitri.jpg",
+      "tanggal": "2026-12-19",
+      "status": "published"
+    }
+  ],
+  "agenda": [
+    {
+      "nama": "Kajian Rutin Ahad Pagi",
+      "waktu_mulai": "2025-01-12T07:30:00+07:00",
+      "tempat": "Jl. Maospati - Solo, Kedung Aron, Palur, Kec. Mojolaban, Kabupaten Sukoharjo",
+      "deskripsi": "Kajian Rutin Ahad Pagi Masjid Muttaqin Kotta Timoer Palur bersama Ustadz Junianto dari PRM Nusukan, Solo.",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 12 Januari 2025.jpeg"
+    },
+    {
+      "nama": "Kajian Rutin Ahad Kedua",
+      "waktu_mulai": "2025-11-09T07:30:00+07:00",
+      "tempat": "Masjid Muttaqin Kotta Timoer Palur",
+      "deskripsi": "Kajian Rutin Ahad Kedua oleh Ustadz Ahmad Sarijo, S.Ag., M.M.",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 9 November 2025.jpeg"
+    },
+    {
+      "nama": "Kajian Rutin Ahad Kedua",
+      "waktu_mulai": "2025-12-14T07:30:00+07:00",
+      "tempat": "Masjid Muttaqin Kotta Timoer Palur",
+      "deskripsi": "Kajian Rutin Ahad Kedua bersama Ust. Sutardi, S.Ag., Penyuluh Agama Kecamatan Weru.",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 14 Desember 2025.jpeg"
+    },
+    {
+      "nama": "Kajian Rutin Ahad Kedua",
+      "waktu_mulai": "2026-02-08T07:30:00+07:00",
+      "tempat": "Masjid Muttaqin Kotta Timoer Palur",
+      "deskripsi": "Kajian Rutin Ahad Kedua bersama Ust. H. Sholahuddin Sirizar, Lc., MA, Direktur Ponpes Imam Syuhodo.",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 8 Februari 2026.jpeg"
+    },
+    {
+      "nama": "Shalat Idul Fitri",
+      "waktu_mulai": "2026-03-20T06:00:00+07:00",
+      "tempat": "Lapangan SD Muhammadiyah Palur, Mojolaban, Sukoharjo",
+      "deskripsi": "Pelaksanaan Shalat Idul Fitri bersama Imam dan Khatib Ustadz Ali Sofyan, S.Ag.",
+      "foto": "agenda/Poster Sholat Idul Fitri.jpeg"
+    },
+    {
+      "nama": "Kajian Rutin Ahad Kedua",
+      "waktu_mulai": "2026-06-14T07:30:00+07:00",
+      "tempat": "Masjid Muttaqin Kotta Timoer Palur",
+      "deskripsi": "Kajian bertema Anak pintar belum tentu sukses, mengapa? bersama Ust. Muhammad Saifudin, L.C. (Mudir Ponpes Muhammadiyah Sangen Weru).",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 14 Juni 2026.jpeg"
+    },
+    {
+      "nama": "KAJIAN RUTIN AHAD PAGI Pekan ke-2",
+      "waktu_mulai": "2026-09-13T07:30:00+07:00",
+      "tempat": "Masjid Muttaqin Kotta Timoer, Palur (Kompleks SD Muhammadiyah Palur)",
+      "deskripsi": "Kajian bertema Menuntut Ilmu Meraih Keberkahan bersama Ust. Drs. H. Parno, M.Pdi (Majlis Tabligh PDM Karanganyar).",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 13 September 2026.jpeg"
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-2",
+      "waktu_mulai": "2026-02-20T19:30:00+07:00",
+      "tempat": "Masjid Muttaqin Palur Kulon",
+      "deskripsi": "Petugas: Ustadz Sri Wardoyo.",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-2",
+      "waktu_mulai": "2026-02-23T19:30:00+07:00",
+      "tempat": "Masjid Tanbihul Ghofilin Palur Kulon",
+      "deskripsi": "Petugas: Ustadz Ahmad (SDM Palur).",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-3",
+      "waktu_mulai": "2026-02-26T19:30:00+07:00",
+      "tempat": "Masjid Taqwa Palur Wetan",
+      "deskripsi": "Petugas: Ustadz Bukhori Abdul Manaf.",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-4",
+      "waktu_mulai": "2026-03-01T19:30:00+07:00",
+      "tempat": "Masjid Al Barkah Palur Wetan",
+      "deskripsi": "Petugas: Ustadz Jahid Bahruddin, S.Ag.",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-5",
+      "waktu_mulai": "2026-03-04T19:30:00+07:00",
+      "tempat": "Masjid Al Huda Gerdu Palur Wetan",
+      "deskripsi": "Petugas: Ustadz Ahsan (SDM Palur).",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-6",
+      "waktu_mulai": "2026-03-07T19:30:00+07:00",
+      "tempat": "Masjid Agung Muliya Palur Wetan",
+      "deskripsi": "Petugas: Ustadz Waluyo.",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-7",
+      "waktu_mulai": "2026-03-10T19:30:00+07:00",
+      "tempat": "Masjid Sobirin Palur Wetan",
+      "deskripsi": "Petugas: Ustadz Yuanto, BSc.",
+      "foto": ""
+    },
+    {
+      "nama": "Tarling Ramadhan 2026 Hari ke-8",
+      "waktu_mulai": "2026-03-13T19:30:00+07:00",
+      "tempat": "Masjid Jasim Salim Palur Kulon",
+      "deskripsi": "Petugas: Ustadz Sahid Wagimin, S.Ag.",
+      "foto": ""
+    },
+    {
+      "nama": "Kajian Rutin Ahad Kedua",
+      "waktu_mulai": "2026-12-13T07:30:00+07:00",
+      "tempat": "Masjid Muttaqin Kotta Timoer Palur",
+      "deskripsi": "Pemateri: H. Agus Tursilo Wisanto, S.H., S.P., M.Pd. (Sekretaris Majlis Tarjih PDM Sukoharjo).",
+      "foto": "agenda/Poster Kajian Rutin Ahad Kedua 13 Desember 2026.jpeg"
+    }
+  ],
+  "tautan_terkait": [
+    {
+    "nama": "PP Muhammadiyah",
+    "url": "https://muhammadiyah.or.id/",
     "urutan": 1
-  },
-  {
-    "nama": "Tarling",
-    "ringkasan": "Kegiatan tarawih keliling yang dilaksanakan dalam rangkaian aktivitas Ramadhan.",
-    "deskripsi": "Tarling atau tarawih keliling merupakan kegiatan keagamaan PRM Palur Utara yang dilaksanakan dengan mengunjungi masjid-masjid di lingkungan sekitar.",
-    "gambar": "program/Program Tarling.jpeg",
+    },
+    {
+    "nama": "Instagram PCM Bekonang",
+    "url": "https://www.instagram.com/pcmbekonang/",
     "urutan": 2
-  },
-  {
-    "nama": "Rapat Rutin Pengurus",
-    "ringkasan": "Kegiatan pertemuan rutin pengurus PRM Palur Utara.",
-    "deskripsi": "Rapat Rutin Pengurus merupakan kegiatan pertemuan pengurus PRM Palur Utara untuk membahas berbagai hal yang berkaitan dengan organisasi dan kegiatan kepengurusan.",
-    "gambar": "program/Program Rapat Rutin Pengurus.jpeg",
+    },
+    {
+    "nama": "YouTube PCM Bekonang",
+    "url": "https://www.youtube.com/channel/UCQhkLAxY171esP4wYARUr7A/videos",
     "urutan": 3
-  },
-  {
-    "nama": "Sholat Istisqo",
-    "ringkasan": "Kegiatan sholat Istisqo sebagai bentuk ikhtiar dan doa memohon turunnya hujan kepada Allah SWT.",
-    "deskripsi": "Sholat Istisqo merupakan kegiatan ibadah yang dilaksanakan sebagai bentuk doa dan permohonan kepada Allah SWT agar diturunkan hujan.",
-    "gambar": "program/Program sholat Istisqo .jpeg",
-    "urutan": 4
-  },
-  {
-    "nama": "Sholat Idul Fitri",
-    "ringkasan": "Kegiatan pelaksanaan sholat Idul Fitri bersama masyarakat.",
-    "deskripsi": "Sholat Idul Fitri merupakan kegiatan ibadah PRM Palur Utara dalam rangka menyambut Hari Raya Idul Fitri bersama masyarakat.",
-    "gambar": "program/Program Shalat Idul Fitri.jpg",
-    "urutan": 5
-  },
-  {
-    "nama": "Sholat Idul Adha",
-    "ringkasan": "Kegiatan pelaksanaan sholat Idul Adha bersama masyarakat.",
-    "deskripsi": "Sholat Idul Adha merupakan kegiatan ibadah PRM Palur Utara dalam rangka memperingati Hari Raya Idul Adha bersama masyarakat.",
-    "gambar": "program/Program Sholat Idul Adha.jpeg",
-    "urutan": 6
-  }
-],
-
-"berita": [
-  {
-    "judul": "PRM Palur Utara Mengikuti Kegiatan Lomba Dalam Rangka Milad Muhammadiyah",
-    "ringkasan": "PRM Palur Utara turut berpartisipasi dalam kegiatan lomba untuk memeriahkan peringatan Milad Muhammadiyah. Kegiatan ini menjadi salah satu bentuk partisipasi dan semangat kebersamaan dalam lingkungan Muhammadiyah.",
-    "isi": "Dalam rangka memperingati Milad Muhammadiyah, PRM Palur Utara turut berpartisipasi dalam kegiatan perlombaan yang diselenggarakan untuk memeriahkan momentum tersebut. Keikutsertaan ini menjadi salah satu bentuk dukungan terhadap berbagai kegiatan yang dilaksanakan dalam rangka memperingati perjalanan dan kontribusi Muhammadiyah bagi masyarakat.\n\nPeringatan Milad Muhammadiyah merupakan momentum untuk mengenang perjalanan organisasi Muhammadiyah dalam mengembangkan dakwah Islam, pendidikan, kesehatan, serta berbagai bidang sosial kemasyarakatan. Berbagai kegiatan yang diselenggarakan dalam peringatan ini juga menjadi sarana untuk mempererat hubungan dan kebersamaan antarwarga Muhammadiyah.\n\nPartisipasi PRM Palur Utara dalam kegiatan lomba tersebut mencerminkan semangat kebersamaan dan keaktifan dalam mengikuti kegiatan organisasi. Melalui kegiatan seperti ini, diharapkan hubungan silaturahmi antaranggota dan warga Muhammadiyah dapat terus terjalin dengan baik.\n\nKeikutsertaan dalam kegiatan Milad Muhammadiyah juga menjadi pengingat bahwa semangat bermuhammadiyah tidak hanya diwujudkan melalui kegiatan dakwah dan ibadah, tetapi juga melalui kebersamaan, partisipasi, dan kontribusi positif dalam kehidupan bermasyarakat.",
-    "foto_sampul": "berita/Lomba Milad Muhammadiyah.jpeg",
-    "tanggal": "2026-12-19",
-    "status": "published"
-  },
-  {
-    "judul": "PRM Palur Utara Melakukan Kegiatan Penyerahan Tanah Wakaf di KUA Mojolaban",
-    "ringkasan": "PRM Palur Utara melaksanakan kegiatan penyerahan tanah wakaf di KUA Mojolaban. Wakaf merupakan salah satu bentuk amal jariyah yang memiliki manfaat jangka panjang bagi kepentingan umat dan masyarakat.",
-    "isi": "PRM Palur Utara melakukan kegiatan penyerahan tanah wakaf di Kantor Urusan Agama (KUA) Mojolaban. Kegiatan ini berkaitan dengan wakaf, salah satu bentuk amal dalam Islam yang memiliki nilai manfaat bagi kepentingan umat dan masyarakat.\n\nWakaf merupakan penyerahan sebagian harta benda untuk dimanfaatkan bagi kepentingan ibadah maupun kesejahteraan umum sesuai dengan ketentuan syariat Islam dan peraturan yang berlaku. Harta yang telah diwakafkan diharapkan dapat memberikan manfaat secara berkelanjutan bagi orang banyak.\n\nDalam kehidupan bermasyarakat, wakaf mempunyai peran penting dalam mendukung berbagai kegiatan sosial dan keagamaan. Tanah wakaf, misalnya, dapat dimanfaatkan untuk kepentingan fasilitas ibadah, pendidikan, serta kegiatan lain yang memberikan manfaat bagi masyarakat sesuai dengan peruntukannya.\n\nWakaf juga dikenal sebagai salah satu bentuk amal jariyah. Artinya, manfaat dari harta yang diwakafkan diharapkan terus mengalir selama harta tersebut digunakan untuk kebaikan. Oleh karena itu, pelaksanaan wakaf memerlukan perhatian terhadap kejelasan peruntukan dan pengelolaannya agar manfaatnya dapat dirasakan secara berkelanjutan.\n\nMelalui kegiatan penyerahan tanah wakaf di KUA Mojolaban ini, PRM Palur Utara turut berpartisipasi dalam kegiatan yang berkaitan dengan pengelolaan dan pemanfaatan wakaf. Semoga tanah yang diwakafkan dapat memberikan manfaat bagi umat serta menjadi amal kebaikan yang pahalanya terus mengalir.",
-    "foto_sampul": "berita/Ikrar tanah wakaf dari Bapak sutris di KUA mojolaban.jpeg",
-    "tanggal": "2026-12-19",
-    "status": "published"
-  },
-  {
-    "judul": "PRM Palur Utara Melakukan Kegiatan Sholat Istisqo untuk Memohon Turunnya Hujan kepada Allah SWT",
-    "ringkasan": "PRM Palur Utara melaksanakan kegiatan Sholat Istisqo sebagai bentuk ikhtiar dan doa bersama untuk memohon turunnya hujan kepada Allah SWT.",
-    "isi": "PRM Palur Utara melaksanakan kegiatan Sholat Istisqo sebagai bentuk ikhtiar dan doa kepada Allah SWT untuk memohon turunnya hujan. Kegiatan ini merupakan salah satu bentuk ibadah yang dilakukan oleh umat Islam ketika membutuhkan hujan dan memohon pertolongan Allah SWT.\n\nSholat Istisqo adalah sholat sunnah yang dilaksanakan untuk memohon kepada Allah SWT agar menurunkan hujan. Ibadah ini mengajarkan umat Islam untuk menyadari bahwa segala sesuatu yang terjadi di alam semesta berada dalam kekuasaan Allah SWT. Ketika menghadapi kondisi kekeringan atau kekurangan air, umat Islam dianjurkan untuk berdoa dan memohon pertolongan-Nya.\n\nPelaksanaan Sholat Istisqo bukan hanya menjadi bentuk permohonan turunnya hujan, tetapi juga menjadi pengingat bagi umat Islam untuk senantiasa mendekatkan diri kepada Allah SWT. Melalui ibadah ini, umat diajak untuk memperbanyak doa, memohon ampunan, serta meningkatkan keimanan dan ketakwaan.\n\nAir merupakan salah satu kebutuhan penting bagi kehidupan manusia dan makhluk hidup lainnya. Ketersediaan air berpengaruh terhadap berbagai aktivitas masyarakat, termasuk kebutuhan rumah tangga, pertanian, dan lingkungan. Oleh karena itu, hujan menjadi salah satu nikmat Allah SWT yang patut disyukuri.\n\nMelalui kegiatan Sholat Istisqo ini, PRM Palur Utara mengajak umat untuk senantiasa berdoa dan berserah diri kepada Allah SWT. Semoga doa yang dipanjatkan dikabulkan, hujan dapat diturunkan, dan masyarakat senantiasa diberikan keberkahan serta kemudahan dalam menjalani kehidupan.",
-    "foto_sampul": "berita/Sholat Istisqo.jpeg",
-    "tanggal": "2026-12-19",
-    "status": "published"
-  },
-  {
-    "judul": "PRM Palur Utara Gelar Kegiatan Shalat Idul Fitri di Lapangan SD Muhammadiyah Palur",
-    "ringkasan": "PRM Palur Utara menyelenggarakan kegiatan Shalat Idul Fitri di Lapangan SD Muhammadiyah Palur sebagai bagian dari pelaksanaan ibadah Hari Raya Idul Fitri bersama masyarakat.",
-    "isi": "Dalam rangka menyambut Hari Raya Idul Fitri, PRM Palur Utara menggelar kegiatan Shalat Idul Fitri yang bertempat di Lapangan SD Muhammadiyah Palur. Kegiatan ini menjadi bagian dari pelaksanaan ibadah umat Islam setelah menjalani bulan suci Ramadan.\n\nHari Raya Idul Fitri merupakan momentum istimewa bagi umat Islam setelah menyelesaikan ibadah puasa selama bulan Ramadan. Selain menjadi hari kemenangan, Idul Fitri juga menjadi kesempatan untuk meningkatkan rasa syukur kepada Allah SWT, mempererat tali silaturahmi, serta saling memaafkan.\n\nPelaksanaan Shalat Idul Fitri secara berjamaah memberikan kesempatan bagi masyarakat untuk berkumpul dan melaksanakan ibadah bersama. Melalui kegiatan ini, nilai kebersamaan dan persaudaraan di tengah masyarakat dapat terus dijaga dan diperkuat.\n\nKegiatan Shalat Idul Fitri yang diselenggarakan PRM Palur Utara di Lapangan SD Muhammadiyah Palur menjadi salah satu bentuk kegiatan keagamaan dalam lingkungan organisasi. Berdasarkan informasi kegiatan, Ustadz Ali Sofyan, S.Ag bertugas sebagai imam dan khatib dalam pelaksanaan Shalat Idul Fitri tersebut.\n\nSemoga momentum Hari Raya Idul Fitri dapat menjadi sarana untuk memperkuat keimanan, meningkatkan kepedulian terhadap sesama, serta menjaga hubungan baik antarwarga. Semangat kebersamaan dan persaudaraan diharapkan terus tumbuh dalam kehidupan masyarakat Palur Utara.",
-    "foto_sampul": "berita/Shalat Idul Fitri.jpg",
-    "tanggal": "2026-12-19",
-    "status": "published"
-  }
-]
-,
-  "agenda": [],
-  "tautan_terkait": [],
-  "banner": [],
-  "galeri": []
+    }
+  ],
+  "banner": [
+    {
+    "judul": "PRM Palur Utara",
+    "deskripsi": "Pimpinan Ranting Muhammadiyah Palur Utara, bagian dari PCM Bekonang.",
+    "gambar": "banner/Banner Halaman Beranda.jpeg",
+    "urutan": 1,
+    "aktif": true
+    }
+  ],
+  "galeri": [
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 1",
+    "keterangan": "",
+    "gambar": "galeri/Foto 1.jpeg",
+    "tanggal": null,
+    "urutan": 1,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 2",
+    "keterangan": "",
+    "gambar": "galeri/Foto 2.jpeg",
+    "tanggal": null,
+    "urutan": 2,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 3",
+    "keterangan": "",
+    "gambar": "galeri/Foto 3.jpeg",
+    "tanggal": null,
+    "urutan": 3,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 4",
+    "keterangan": "",
+    "gambar": "galeri/Foto 4.jpeg",
+    "tanggal": null,
+    "urutan": 4,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 5",
+    "keterangan": "",
+    "gambar": "galeri/Foto 5.jpeg",
+    "tanggal": null,
+    "urutan": 5,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 6",
+    "keterangan": "",
+    "gambar": "galeri/Foto 6.jpeg",
+    "tanggal": null,
+    "urutan": 6,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 7",
+    "keterangan": "",
+    "gambar": "galeri/Foto 7.jpeg",
+    "tanggal": null,
+    "urutan": 7,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 8",
+    "keterangan": "",
+    "gambar": "galeri/Foto 8.jpeg",
+    "tanggal": null,
+    "urutan": 8,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 10",
+    "keterangan": "",
+    "gambar": "galeri/Foto 10.jpeg",
+    "tanggal": null,
+    "urutan": 9,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 11",
+    "keterangan": "",
+    "gambar": "galeri/Foto 11.jpeg",
+    "tanggal": null,
+    "urutan": 10,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 12",
+    "keterangan": "",
+    "gambar": "galeri/Foto 12.jpeg",
+    "tanggal": null,
+    "urutan": 11,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 13",
+    "keterangan": "",
+    "gambar": "galeri/Foto 13.jpeg",
+    "tanggal": null,
+    "urutan": 12,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 14",
+    "keterangan": "",
+    "gambar": "galeri/Foto 14.jpeg",
+    "tanggal": null,
+    "urutan": 13,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 15",
+    "keterangan": "",
+    "gambar": "galeri/Foto 15.jpeg",
+    "tanggal": null,
+    "urutan": 14,
+    "aktif": true
+    },
+    {
+    "judul": "Dokumentasi Kegiatan PRM Palur Utara 16",
+    "keterangan": "",
+    "gambar": "galeri/Foto 16.jpeg",
+    "tanggal": null,
+    "urutan": 15,
+    "aktif": true
+    }
+  ]
 }

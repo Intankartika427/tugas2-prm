@@ -488,7 +488,7 @@ class SeedDataTest(APITestCase):
     def test_perintah_seed_data_dapat_dijalankan(self):
         call_command("seed_data")
 
-        self.assertEqual(Program.objects.count(), 0)
+        self.assertEqual(Program.objects.count(), 6)
 
     def test_seed_items_memperbarui_data_tanpa_duplikat(self):
         command = SeedDataCommand()
