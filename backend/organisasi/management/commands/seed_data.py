@@ -94,14 +94,14 @@ class Command(BaseCommand):
                 self.seed_image_items(
                     Program,
                     data["program"],
-                    ["slug"],
+                    ["nama"],
                     "Program",
                 )
 
                 self.seed_image_items(
                     Berita,
                     data["berita"],
-                    ["slug"],
+                    ["judul"],
                     "Berita",
                 )
 
