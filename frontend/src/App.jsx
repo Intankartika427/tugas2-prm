@@ -1,122 +1,753 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useState } from 'react'
+import {
+  Routes,
+  Route,
+  NavLink,
+  Link,
+} from 'react-router-dom'
+import { apiFetch } from './services/api'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const navigation = [
+  { label: 'Beranda', to: '/' },
+  { label: 'Profil', to: '/profil' },
+  { label: 'Pengurus', to: '/pengurus' },
+  { label: 'Program', to: '/layanan' },
+  { label: 'Berita', to: '/berita' },
+  { label: 'Agenda', to: '/agenda' },
+  { label: 'Pesan Masuk', to: '/kontak' },
+]
+
+function getItems(data) {
+  if (Array.isArray(data)) return data
+  if (Array.isArray(data?.results)) return data.results
+  if (data && typeof data === 'object') return [data]
+  return []
+}
+
+function formatDate(value) {
+  if (!value) return ''
+  return new Date(value).toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+function Header({ profile }) {
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <span>{profile?.alamat || 'Pimpinan Ranting Muhammadiyah Palur Utara'}</span>
+          {profile?.nomor_telepon && (
+            <a href={`tel:${profile.nomor_telepon}`}>
+              {profile.nomor_telepon}
+            </a>
+          )}
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </div>
 
-      <div className="ticks"></div>
+      <header className="site-header">
+        <div className="container navbar">
+          <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
+            {profile?.logo ? (
+              <img src={profile.logo} alt="Logo organisasi" className="brand-logo" />
+            ) : (
+              <span className="brand-mark">PRM</span>
+            )}
+            <span className="brand-copy">
+              <strong>{profile?.nama_organisasi || 'PRM PALUR UTARA'}</strong>
+              <small>{profile?.jenis_organisasi || 'Pimpinan Ranting Muhammadiyah'}</small>
+            </span>
+          </Link>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <button
+            className="menu-toggle"
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Tutup navigasi' : 'Buka navigasi'}
+            aria-expanded={menuOpen}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          <nav className={menuOpen ? 'nav-menu open' : 'nav-menu'}>
+            {navigation.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
     </>
   )
+}
+
+function SectionHeading({ eyebrow, title, link, linkText = 'Lihat selengkapnya' }) {
+  return (
+    <div className="section-heading">
+      <div>
+        <span className="section-eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+      </div>
+      {link && <Link to={link}>{linkText} <span aria-hidden="true">→</span></Link>}
+    </div>
+  )
+}
+
+function LoadingState() {
+  return <div className="state-message">Memuat data...</div>
+}
+
+function ErrorState({ message }) {
+  return <div className="state-message error-message">{message}</div>
+}
+
+function EmptyState({ children = 'Belum ada data yang dapat ditampilkan.' }) {
+  return <div className="state-message">{children}</div>
+}
+
+
+
+function HomePage({ profile, onProfileLoaded }) {
+  const [banner, setBanner] = useState(null)
+  const [news, setNews] = useState([])
+  const [gallery, setGallery] = useState([])
+  const [agenda, setAgenda] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [errors, setErrors] = useState({})
+  const [selectedPhoto, setSelectedPhoto] = useState(null)
+
+  useEffect(() => {
+    let active = true
+
+    async function loadHomeData() {
+      setLoading(true)
+      const endpoints = [
+        ['profil', '/profil/'],
+        ['banner', '/banner/'],
+        ['berita', '/berita/'],
+        ['galeri', '/galeri/'],
+        ['agenda', '/agenda/?waktu=akan-datang'],
+      ]
+
+      const results = await Promise.allSettled(
+        endpoints.map(([, endpoint]) => apiFetch(endpoint))
+      )
+
+      if (!active) return
+
+      const nextErrors = {}
+
+      results.forEach((result, index) => {
+        const key = endpoints[index][0]
+
+        if (result.status === 'rejected') {
+          nextErrors[key] = 'Data belum dapat dimuat. Silakan coba lagi.'
+          return
+        }
+
+        const data = result.value
+
+        if (key === 'profil') {
+          onProfileLoaded(data)
+        } else if (key === 'banner') {
+          setBanner(getItems(data)[0] || null)
+        } else if (key === 'berita') {
+          setNews(getItems(data).slice(0, 3))
+        } else if (key === 'galeri') {
+          setGallery(getItems(data).slice(0, 6))
+        } else if (key === 'agenda') {
+          setAgenda(getItems(data).slice(0, 3))
+        }
+      })
+
+      setErrors(nextErrors)
+      setLoading(false)
+    }
+
+    loadHomeData()
+
+    return () => {
+      active = false
+    }
+  }, [onProfileLoaded])
+
+  const stats = [1, 2, 3].map((number) => ({
+    label: profile?.[`statistik_${number}_label`],
+    value: profile?.[`statistik_${number}_nilai`],
+  }))
+
+  return (
+    <>
+      <main>
+        {/* HERO */}
+        <section className="home-hero">
+          <div className="container home-hero-grid">
+            <div className="home-hero-copy">
+              <span className="section-eyebrow">PIMPINAN RANTING MUHAMMADIYAH</span>
+              <h1>{banner?.judul || profile?.nama_organisasi || 'PRM Palur Utara'}</h1>
+              <p>
+                {banner?.deskripsi || profile?.tagline || profile?.deskripsi || ''}
+              </p>
+              <Link to="/profil" className="button button-gold">
+                Mengenal PRM <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="home-hero-image">
+              {banner?.gambar ? (
+                <img src={banner.gambar} alt={banner.judul || 'Kegiatan PRM Palur Utara'} />
+              ) : (
+                <div className="image-placeholder">Foto PRM Palur Utara</div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* TIGA ANGKA PENTING */}
+        <section className="home-stats">
+          <div className="container home-stats-grid">
+            {stats.map((stat, index) => (
+              <article className="home-stat-card" key={index}>
+                <strong>{stat.value || '—'}</strong>
+                <span>{stat.label || 'Data belum tersedia'}</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* PROFIL */}
+        <section className="home-profile section-space">
+          <div className="container home-profile-grid">
+            <div className="home-profile-copy">
+              <span className="section-eyebrow">MENGENAL ORGANISASI</span>
+              <h2>{profile?.nama_organisasi || 'PRM Palur Utara'}</h2>
+              <p>{profile?.deskripsi || 'Informasi profil organisasi akan ditampilkan di bagian ini.'}</p>
+              <Link to="/profil" className="text-link">
+                Selengkapnya tentang kami →
+              </Link>
+            </div>
+            <div className="home-profile-image">
+              {gallery[0]?.gambar ? (
+                <img src={gallery[0].gambar} alt={gallery[0].judul || 'Dokumentasi organisasi'} />
+              ) : profile?.logo ? (
+                <img src={profile.logo} alt="Logo PRM Palur Utara" />
+              ) : (
+                <div className="image-placeholder">PRM Palur Utara</div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* BERITA */}
+        <section className="home-news section-space">
+          <div className="container">
+            <SectionHeading
+              eyebrow="KABAR ORGANISASI"
+              title="Berita Terbaru"
+              link="/berita"
+              linkText="Semua berita"
+            />
+
+            {loading && !news.length ? (
+              <LoadingState />
+            ) : errors.berita ? (
+              <ErrorState message={errors.berita} />
+            ) : news.length ? (
+              <div className="news-grid">
+                {news.map((item) => (
+                  <article className="news-card" key={item.id}>
+                    <Link to={`/berita/${item.slug}`} className="news-image">
+                      {item.foto_sampul ? (
+                        <img src={item.foto_sampul} alt={item.judul} />
+                      ) : (
+                        <div className="image-placeholder">Berita PRM Palur Utara</div>
+                      )}
+                    </Link>
+                    <div className="news-body">
+                      <span className="card-date">{formatDate(item.tanggal)}</span>
+                      <h3><Link to={`/berita/${item.slug}`}>{item.judul}</Link></h3>
+                      <p>{item.ringkasan || ''}</p>
+                      <Link to={`/berita/${item.slug}`} className="text-link">
+                        Baca berita →
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <EmptyState>Belum ada berita yang dipublikasikan.</EmptyState>
+            )}
+          </div>
+        </section>
+
+        {/* GALERI */}
+        <section className="home-gallery section-space">
+          <div className="container">
+            <SectionHeading eyebrow="REKAM KEGIATAN" title="Galeri Dokumentasi" />
+            {loading && !gallery.length ? (
+              <LoadingState />
+            ) : errors.galeri ? (
+              <ErrorState message={errors.galeri} />
+            ) : gallery.length ? (
+              <div className="gallery-grid">
+                {gallery.map((photo) => (
+                  <button
+                    className="gallery-card"
+                    key={photo.id}
+                    type="button"
+                    onClick={() => setSelectedPhoto(photo)}
+                    aria-label={`Lihat foto ${photo.judul}`}
+                  >
+                    <img src={photo.gambar} alt={photo.judul} />
+                    <span className="gallery-caption">
+                      <strong>{photo.judul}</strong>
+                      {photo.keterangan && <small>{photo.keterangan}</small>}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <EmptyState>Belum ada foto dokumentasi aktif.</EmptyState>
+            )}
+          </div>
+        </section>
+
+        {/* PENGUMUMAN DAN AGENDA */}
+        <section className="home-information section-space">
+          <div className="container home-information-grid">
+            <div className="home-information-panel">
+              <SectionHeading eyebrow="INFORMASI" title="Pengumuman" />
+              {news.length ? (
+                <div className="announcement-list">
+                  {news.slice(0, 3).map((item) => (
+                    <article key={item.id} className="announcement-item">
+                      <span className="card-date">{formatDate(item.tanggal)}</span>
+                      <h3><Link to={`/berita/${item.slug}`}>{item.judul}</Link></h3>
+                      <p>{item.ringkasan || ''}</p>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState>Belum ada pengumuman.</EmptyState>
+              )}
+            </div>
+
+            <div className="home-information-panel">
+              <SectionHeading
+                eyebrow="JADWAL KEGIATAN"
+                title="Agenda Mendatang"
+                link="/agenda"
+                linkText="Semua agenda"
+              />
+              {loading && !agenda.length ? (
+                <LoadingState />
+              ) : errors.agenda ? (
+                <ErrorState message={errors.agenda} />
+              ) : agenda.length ? (
+                <div className="agenda-list">
+                  {agenda.map((item) => (
+                    <article className="agenda-card" key={item.id}>
+                      <div className="agenda-date">
+                        <strong>{new Date(item.waktu_mulai).toLocaleDateString('id-ID', { day: '2-digit' })}</strong>
+                        <span>{new Date(item.waktu_mulai).toLocaleDateString('id-ID', { month: 'short' })}</span>
+                      </div>
+                      <div className="agenda-info">
+                        <h3>{item.nama}</h3>
+                        <p>{formatDate(item.waktu_mulai)}</p>
+                        {item.tempat && <span>{item.tempat}</span>}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState>Belum ada agenda mendatang.</EmptyState>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* KONTAK */}
+        <section className="contact-banner">
+          <div className="container contact-banner-inner">
+            <div>
+              <span className="section-eyebrow">HUBUNGI KAMI</span>
+              <h2>Ingin menyampaikan pesan atau pertanyaan?</h2>
+              <p>Silakan hubungi PRM Palur Utara melalui halaman kontak.</p>
+            </div>
+            <Link to="/kontak" className="button button-gold">
+              Kirim Pesan →
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      {selectedPhoto && (
+        <div className="lightbox" role="presentation" onClick={() => setSelectedPhoto(null)}>
+          <button
+            className="lightbox-close"
+            type="button"
+            onClick={() => setSelectedPhoto(null)}
+            aria-label="Tutup foto"
+          >
+            ×
+          </button>
+          <div className="lightbox-content" onClick={(event) => event.stopPropagation()}>
+            <img src={selectedPhoto.gambar} alt={selectedPhoto.judul} />
+            <p>{selectedPhoto.judul}</p>
+            {selectedPhoto.keterangan && <small>{selectedPhoto.keterangan}</small>}
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+
+function DataPage({ title, endpoint, renderItem }) {
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    let active = true
+
+    apiFetch(endpoint)
+      .then((data) => {
+        if (active) setItems(getItems(data))
+      })
+      .catch(() => {
+        if (active) setError('Data belum dapat dimuat. Silakan coba lagi.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [endpoint])
+
+  return (
+    <main className="inner-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">PRM PALUR UTARA</span>
+          <h1>{title}</h1>
+        </div>
+      </div>
+      <div className="container page-content">
+        {loading ? <LoadingState /> : error ? <ErrorState message={error} /> :
+          items.length ? (
+            <div className={`data-grid ${
+                title === 'Profil Organisasi'
+                  ? 'profil-data-grid'
+                  : title === 'Program'
+                    ? 'program-data-grid'
+                    : ''
+              }`}>
+        
+              {items.map((item) => (
+                <article className="data-card" key={item.id}>
+                  {renderItem(item)}
+                </article>
+              ))}
+            </div>
+          ) : <EmptyState />}
+      </div>
+    </main>
+  )
+}
+
+function SimplePage({ title, description }) {
+  return (
+    <main className="inner-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">PRM PALUR UTARA</span>
+          <h1>{title}</h1>
+        </div>
+      </div>
+      <div className="container page-content">
+        <p>{description}</p>
+      </div>
+    </main>
+  )
+}
+
+function Footer({ profile }) {
+  const [links, setLinks] = useState([])
+
+  useEffect(() => {
+    let active = true
+    apiFetch('/tautan/')
+      .then((data) => {
+        if (active) setLinks(getItems(data))
+      })
+      .catch(() => {
+        if (active) setLinks([])
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return (
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div className="footer-brand">
+          <div className="footer-brand-row">
+            <img
+              src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Muhammadiyah.svg"
+              alt="Logo Muhammadiyah"
+              className="footer-logo"
+            />
+            <div className="footer-brand-info">
+              <h3>{profile?.nama_organisasi || 'PRM Palur Utara'}</h3>
+              <p>{profile?.jenis_organisasi || 'Pimpinan Ranting Muhammadiyah'}</p>
+              {profile?.alamat && <p>{profile.alamat}</p>}
+              <p className="footer-attribution">
+                Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis,
+                via Wikimedia Commons, lisensi CC BY-SA 4.0.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Hubungi Kami</h3>
+          {profile?.nomor_telepon && <p>{profile.nomor_telepon}</p>}
+          {profile?.email && <p>{profile.email}</p>}
+        </div>
+
+        <div>
+          <h3>Tautan Terkait</h3>
+          {links.length ? (
+            <ul className="footer-links">
+              {links.map((item) => (
+                <li key={item.id}>
+                  <a href={item.url} target="_blank" rel="noreferrer">{item.nama}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Tautan terkait belum tersedia.</p>
+          )}
+        </div>
+      </div>
+
+      <div className="footer-disclaimer">
+        <div className="container">
+          <p>
+            Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis
+            Framework, bukan website resmi PRM/AUM.
+          </p>
+          <p>© {new Date().getFullYear()} PRM Palur Utara.</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+function AppContent() {
+  const [profile, setProfile] = useState(null)
+
+  return (
+    <>
+      <Header profile={profile} />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HomePage
+              profile={profile}
+              onProfileLoaded={setProfile}
+            />
+          }
+        />
+        
+        <Route
+          path="/profil"
+          element={
+            <DataPage
+              title="Profil Organisasi"
+              endpoint="/profil/"
+              renderItem={(item) => (
+                <div className="profil-detail">
+                  <div className="profil-intro">
+                    <span className="section-eyebrow">IDENTITAS ORGANISASI</span>
+                    <h2>{item.nama_organisasi}</h2>
+                    {item.jenis_organisasi && (
+                      <p className="profil-jenis">{item.jenis_organisasi}</p>
+                    )}
+                  </div>
+
+                  <section className="profil-info-card profil-deskripsi">
+                    <div className="profil-card-heading">
+                      <span className="profil-icon">01</span>
+                      <h3>Deskripsi Organisasi</h3>
+                    </div>
+                    <p>{item.deskripsi || 'Informasi deskripsi belum tersedia.'}</p>
+                  </section>
+
+                  {item.sejarah && (
+                    <section className="profil-info-card">
+                      <div className="profil-card-heading">
+                        <span className="profil-icon">02</span>
+                        <h3>Sejarah Organisasi</h3>
+                      </div>
+                      <p>{item.sejarah}</p>
+                    </section>
+                  )}
+
+                  {item.visi && (
+                    <section className="profil-info-card profil-visi">
+                      <div className="profil-card-heading">
+                        <span className="profil-icon">03</span>
+                        <h3>Visi</h3>
+                      </div>
+                      <p>{item.visi}</p>
+                    </section>
+                  )}
+
+                  {item.misi && (
+                    <section className="profil-info-card profil-misi">
+                      <div className="profil-card-heading">
+                        <span className="profil-icon">04</span>
+                        <h3>Misi</h3>
+                      </div>
+                      <p>{item.misi}</p>
+                    </section>
+                  )}
+                </div>
+              )}
+            />
+          }
+        />
+
+        <Route
+          path="/pengurus"
+          element={
+            <DataPage
+              title="Pengurus"
+              endpoint="/pengurus/"
+              renderItem={(item) => (
+                <>
+                  <div className="pengurus-photo">
+                    {item.foto ? (
+                      <img src={item.foto} alt={item.nama} />
+                    ) : (
+                      <div className="pengurus-photo-placeholder">
+                        <svg viewBox="0 0 200 200" aria-hidden="true">
+                          <circle cx="100" cy="65" r="34" fill="currentColor" />
+                          <path
+                            d="M25 185 C32 130 65 105 100 105 C135 105 168 130 175 185 Z"
+                            fill="currentColor"
+                          />
+                        </svg>
+                        <span>Foto belum tersedia</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="pengurus-card-content">
+                  <h2>{item.nama}</h2>
+                  <p>{item.jabatan}</p>
+                  <small>{item.periode}</small>
+                </div>
+                </>
+              )}
+            />
+          }
+        />
+        <Route
+          path="/layanan"
+          element={
+            <DataPage
+              title="Program"
+              endpoint="/layanan/"
+              renderItem={(item) => (
+                <>
+                  {item.gambar && <img src={item.gambar} alt={item.nama} />}
+                  <h2>{item.nama}</h2>
+                  <p>{item.ringkasan}</p>
+                  <p>{item.deskripsi}</p>
+                </>
+              )}
+            />
+          }
+        />
+        <Route
+          path="/berita"
+          element={
+            <DataPage
+              title="Berita"
+              endpoint="/berita/"
+              renderItem={(item) => (
+                <>
+                  {item.foto_sampul && <img src={item.foto_sampul} alt={item.judul} />}
+                  <small>{formatDate(item.tanggal)}</small>
+                  <h2>{item.judul}</h2>
+                  <p>{item.ringkasan}</p>
+                </>
+              )}
+            />
+          }
+        />
+        <Route
+          path="/agenda"
+          element={
+            <DataPage
+              title="Agenda Mendatang"
+              endpoint="/agenda/?waktu=akan-datang"
+              renderItem={(item) => (
+                <>
+                  {item.foto && <img src={item.foto} alt={item.nama} />}
+                  <h2>{item.nama}</h2>
+                  <p>{formatDate(item.waktu_mulai)}</p>
+                  <p>{item.tempat}</p>
+                  <p>{item.deskripsi}</p>
+                </>
+              )}
+            />
+          }
+        />
+        <Route
+          path="/kontak"
+          element={<SimplePage title="Pesan Masuk" description="Halaman formulir pesan akan kita lengkapi pada tahap berikutnya." />}
+        />
+        <Route
+          path="/masuk"
+          element={<SimplePage title="Masuk Admin" description="Halaman login pengelola akan kita lengkapi pada tahap dashboard." />}
+        />
+        <Route
+          path="/kelola"
+          element={<SimplePage title="Kelola Website" description="Dashboard pengelola akan kita lengkapi setelah halaman publik." />}
+        />
+        <Route
+          path="*"
+          element={<SimplePage title="Halaman tidak ditemukan" description="Halaman yang kamu cari tidak tersedia." />}
+        />
+      </Routes>
+      <Footer profile={profile} />
+    </>
+  )
+}
+
+function App() {
+  return <AppContent />
 }
 
 export default App
