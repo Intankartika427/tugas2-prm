@@ -4,6 +4,8 @@ import {
   Route,
   NavLink,
   Link,
+  useParams,
+  useSearchParams,
 } from 'react-router-dom'
 import { apiFetch } from './services/api'
 import './App.css'
@@ -32,6 +34,25 @@ function formatDate(value) {
     month: 'long',
     year: 'numeric',
   })
+}
+
+
+function usePageMeta(title, description) {
+  useEffect(() => {
+    document.title = title
+
+    let metaDescription = document.querySelector(
+      'meta[name="description"]'
+    )
+
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta')
+      metaDescription.name = 'description'
+      document.head.appendChild(metaDescription)
+    }
+
+    metaDescription.content = description
+  }, [title, description])
 }
 
 function Header({ profile }) {
@@ -121,6 +142,10 @@ function EmptyState({ children = 'Belum ada data yang dapat ditampilkan.' }) {
 
 
 function HomePage({ profile, onProfileLoaded }) {
+    usePageMeta(
+    'Beranda | PRM Palur Utara',
+    'Website Pimpinan Ranting Muhammadiyah Palur Utara. Informasi profil, program, berita, dan kegiatan organisasi.'
+  )
   const [banner, setBanner] = useState(null)
   const [news, setNews] = useState([])
   const [gallery, setGallery] = useState([])
@@ -416,7 +441,12 @@ function HomePage({ profile, onProfileLoaded }) {
 }
 
 
-function DataPage({ title, endpoint, renderItem }) {
+function DataPage({ title, endpoint, renderItem, metaTitle, metaDescription }) {
+    usePageMeta(
+    metaTitle || `${title} | PRM Palur Utara`,
+    metaDescription ||
+      `Informasi ${title.toLowerCase()} Pimpinan Ranting Muhammadiyah Palur Utara.`
+  )
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -467,6 +497,293 @@ function DataPage({ title, endpoint, renderItem }) {
             </div>
           ) : <EmptyState />}
       </div>
+    </main>
+  )
+}
+
+
+function BeritaPage() {
+  const [searchParams, setSearchParams] = useSearchParams()
+    usePageMeta(
+    'Berita | PRM Palur Utara',
+    'Informasi dan berita kegiatan Pimpinan Ranting Muhammadiyah Palur Utara.'
+  )
+  const keyword = searchParams.get('q') || ''
+  const currentPage = Math.max(1, Number(searchParams.get('page')) || 1)
+
+  const [searchInput, setSearchInput] = useState(keyword)
+  const [items, setItems] = useState([])
+  const [count, setCount] = useState(0)
+  const [next, setNext] = useState(null)
+  const [previous, setPrevious] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    setSearchInput(keyword)
+  }, [keyword])
+
+  useEffect(() => {
+    let active = true
+
+    setLoading(true)
+    setError('')
+
+    const query = new URLSearchParams()
+    query.set('page', currentPage)
+
+    if (keyword.trim()) {
+      query.set('search', keyword.trim())
+    }
+
+    apiFetch(`/berita/?${query.toString()}`)
+      .then((data) => {
+        if (!active) return
+
+        setItems(getItems(data))
+        setCount(data.count || 0)
+        setNext(data.next)
+        setPrevious(data.previous)
+      })
+      .catch((err) => {
+         if (active) {
+          setItems([])
+          setCount(0)
+          setNext(null)
+          setPrevious(null)
+
+          if (currentPage > 1) {
+            setError('')
+          } else {
+            setError('Berita belum dapat dimuat. Silakan coba lagi.')
+          }
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [keyword, currentPage])
+
+  function handleSearch(event) {
+    event.preventDefault()
+
+    const params = {}
+    if (searchInput.trim()) params.q = searchInput.trim()
+
+    setSearchParams(params)
+  }
+
+  function changePage(page) {
+    const params = {}
+    if (keyword) params.q = keyword
+    params.page = String(page)
+
+    setSearchParams(params)
+  }
+
+  return (
+    <main className="inner-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">PRM PALUR UTARA</span>
+          <h1>Berita</h1>
+        </div>
+      </div>
+
+      <div className="container page-content">
+        <form className="berita-search" onSubmit={handleSearch}>
+          <input
+            type="search"
+            placeholder="Cari berita..."
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            aria-label="Cari berita"
+          />
+          <button type="submit">Cari</button>
+        </form>
+
+        {!loading && !error && (
+          <p className="berita-count">
+            Menampilkan {items.length} dari {count} berita
+          </p>
+        )}
+
+        {loading ? (
+          <LoadingState />
+        ) : error ? (
+          <ErrorState message={error} />
+        ) : items.length ? (
+          <>
+            <div className="data-grid berita-data-grid">
+              {items.map((item) => (
+                <article className="data-card" key={item.id}>
+                  {item.foto_sampul && (
+                    <img src={item.foto_sampul} alt={item.judul} />
+                  )}
+                  <small>{formatDate(item.tanggal)}</small>
+                  <h2>
+                    <Link to={`/berita/${item.slug}`}>
+                      {item.judul}
+                    </Link>
+                  </h2>
+                  <p>{item.ringkasan}</p>
+                  <Link to={`/berita/${item.slug}`}>
+                    Baca selengkapnya
+                  </Link>
+                </article>
+              ))}
+            </div>
+
+            <div className="berita-pagination">
+              <button
+                type="button"
+                onClick={() => changePage(currentPage - 1)}
+                disabled={!previous}
+              >
+                Sebelumnya
+              </button>
+
+              <span>Halaman {currentPage}</span>
+
+              <button
+                type="button"
+                onClick={() => changePage(currentPage + 1)}
+                disabled={!next}
+              >
+                Selanjutnya
+              </button>
+            </div>
+          </>
+        ) : (
+          <EmptyState />
+        )}
+      </div>
+    </main>
+  )
+}
+
+
+function BeritaDetailPage() {
+  const { slug } = useParams()
+  const [berita, setBerita] = useState(null)
+  const [beritaLain, setBeritaLain] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+    usePageMeta(
+    berita?.judul
+      ? `${berita.judul} | PRM Palur Utara`
+      : 'Detail Berita | PRM Palur Utara',
+    berita?.ringkasan ||
+      'Informasi kegiatan Pimpinan Ranting Muhammadiyah Palur Utara.'
+  )
+
+  useEffect(() => {
+    let active = true
+
+    setLoading(true)
+    setError('')
+    setBerita(null)
+
+    apiFetch(`/berita/${slug}/`)
+      .then((data) => {
+        if (active) setBerita(data)
+      })
+      .catch(() => {
+        if (active) setError('Berita tidak ditemukan atau gagal dimuat.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [slug])
+
+  useEffect(() => {
+    let active = true
+
+    apiFetch('/berita/')
+      .then((data) => {
+        if (active) {
+          setBeritaLain(
+            getItems(data).filter((item) => item.slug !== slug).slice(0, 3)
+          )
+        }
+      })
+      .catch(() => {
+        if (active) setBeritaLain([])
+      })
+
+    return () => {
+      active = false
+    }
+  }, [slug])
+
+  return (
+    <main className="inner-page">
+      {loading ? (
+        <div className="container page-content">
+          <LoadingState />
+        </div>
+      ) : error || !berita ? (
+        <div className="container page-content">
+          <div className="empty-state">
+            Berita yang kamu cari tidak ditemukan.
+        </div>
+          <Link to="/berita">Kembali ke daftar berita</Link>
+        </div>
+      ) : (
+        <div className="container page-content berita-detail">
+          <Link to="/berita" className="berita-back">
+            ← Kembali ke berita
+          </Link>
+
+          <article className="berita-detail-article">
+            {berita.foto_sampul && (
+              <img
+                className="berita-detail-image"
+                src={berita.foto_sampul}
+                alt={berita.judul}
+              />
+            )}
+
+            <small>{formatDate(berita.tanggal)}</small>
+            <h1>{berita.judul}</h1>
+
+            <div className="berita-detail-content">
+              {(berita.isi || '').split('\n').filter(Boolean).map((paragraf, index) => (
+                <p key={index}>{paragraf}</p>
+              ))}
+            </div>
+          </article>
+
+          {beritaLain.length > 0 && (
+            <section className="berita-lain">
+              <h2>Berita Lainnya</h2>
+              <div className="data-grid">
+                {beritaLain.map((item) => (
+                  <article className="data-card" key={item.id}>
+                    {item.foto_sampul && (
+                      <img src={item.foto_sampul} alt={item.judul} />
+                    )}
+                    <small>{formatDate(item.tanggal)}</small>
+                    <h3>
+                      <Link to={`/berita/${item.slug}`}>{item.judul}</Link>
+                    </h3>
+                    <p>{item.ringkasan}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
     </main>
   )
 }
@@ -585,6 +902,8 @@ function AppContent() {
             <DataPage
               title="Profil Organisasi"
               endpoint="/profil/"
+              metaTitle="Profil Organisasi | PRM Palur Utara"
+              metaDescription="Kenali Pimpinan Ranting Muhammadiyah Palur Utara melalui profil, visi, misi, dan informasi organisasi."
               renderItem={(item) => (
                 <div className="profil-detail">
                   <div className="profil-intro">
@@ -676,6 +995,8 @@ function AppContent() {
             <DataPage
               title="Program"
               endpoint="/layanan/"
+              metaTitle="Program | PRM Palur Utara"
+              metaDescription="Informasi program dan kegiatan Pimpinan Ranting Muhammadiyah Palur Utara."
               renderItem={(item) => (
                 <>
                   {item.gambar && <img src={item.gambar} alt={item.nama} />}
@@ -687,40 +1008,14 @@ function AppContent() {
             />
           }
         />
+
         <Route
           path="/berita"
-          element={
-            <DataPage
-              title="Berita"
-              endpoint="/berita/"
-              renderItem={(item) => (
-                <>
-                  {item.foto_sampul && <img src={item.foto_sampul} alt={item.judul} />}
-                  <small>{formatDate(item.tanggal)}</small>
-                  <h2>{item.judul}</h2>
-                  <p>{item.ringkasan}</p>
-                </>
-              )}
-            />
-          }
+          element={<BeritaPage />}
         />
         <Route
-          path="/agenda"
-          element={
-            <DataPage
-              title="Agenda Mendatang"
-              endpoint="/agenda/?waktu=akan-datang"
-              renderItem={(item) => (
-                <>
-                  {item.foto && <img src={item.foto} alt={item.nama} />}
-                  <h2>{item.nama}</h2>
-                  <p>{formatDate(item.waktu_mulai)}</p>
-                  <p>{item.tempat}</p>
-                  <p>{item.deskripsi}</p>
-                </>
-              )}
-            />
-          }
+          path="/berita/:slug"
+          element={<BeritaDetailPage />}
         />
         <Route
           path="/kontak"
