@@ -731,13 +731,8 @@ function BeritaDetailPage() {
         <div className="container page-content">
           <LoadingState />
         </div>
-      ) : error || !berita ? (
-        <div className="container page-content">
-          <div className="empty-state">
-            Berita yang kamu cari tidak ditemukan.
-        </div>
-          <Link to="/berita">Kembali ke daftar berita</Link>
-        </div>
+            ) : error || !berita ? (
+        <NotFoundPage />
       ) : (
         <div className="container page-content berita-detail">
           <Link to="/berita" className="berita-back">
@@ -788,6 +783,82 @@ function BeritaDetailPage() {
   )
 }
 
+function ProgramDetailPage() {
+  const { slug } = useParams()
+  const [program, setProgram] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  usePageMeta(
+    program?.nama
+      ? `${program.nama} | PRM Palur Utara`
+      : 'Detail Program | PRM Palur Utara',
+    program?.ringkasan ||
+      'Informasi program Pimpinan Ranting Muhammadiyah Palur Utara.'
+  )
+
+  useEffect(() => {
+    let active = true
+
+    setLoading(true)
+    setError('')
+    setProgram(null)
+
+    apiFetch(`/layanan/${slug}/`)
+      .then((data) => {
+        if (active) setProgram(data)
+      })
+      .catch(() => {
+        if (active) setError('Program tidak ditemukan atau gagal dimuat.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [slug])
+
+  if (loading) {
+    return (
+      <main className="inner-page">
+        <div className="container page-content">
+          <LoadingState />
+        </div>
+      </main>
+    )
+  }
+
+  if (error || !program) {
+    return <NotFoundPage />
+  }
+
+  return (
+    <main className="inner-page">
+      <div className="container page-content berita-detail">
+        <Link to="/layanan" className="berita-back">
+          Kembali ke daftar program
+        </Link>
+
+        <article className="berita-detail-article">
+          {program.gambar && (
+            <img
+              src={program.gambar}
+              alt={program.nama}
+              className="berita-detail-image"
+            />
+          )}
+
+          <h1>{program.nama}</h1>
+          <p className="berita-detail-content">{program.ringkasan}</p>
+          <p className="berita-detail-content">{program.deskripsi}</p>
+        </article>
+      </div>
+    </main>
+  )
+}
+
 function SimplePage({ title, description }) {
   return (
     <main className="inner-page">
@@ -799,6 +870,30 @@ function SimplePage({ title, description }) {
       </div>
       <div className="container page-content">
         <p>{description}</p>
+      </div>
+    </main>
+  )
+}
+
+function NotFoundPage() {
+  usePageMeta(
+    '404 - Halaman Tidak Ditemukan | PRM Palur Utara',
+    'Halaman yang kamu cari tidak ditemukan di website PRM Palur Utara.'
+  )
+
+  return (
+    <main className="inner-page not-found-page">
+      <div className="container page-content">
+        <div className="not-found-content">
+          <span className="not-found-code">404</span>
+          <h1>Halaman Tidak Ditemukan</h1>
+          <p>
+            Maaf, halaman yang kamu cari tidak tersedia atau sudah dipindahkan.
+          </p>
+          <Link to="/" className="button button-primary">
+            Kembali ke Beranda
+          </Link>
+        </div>
       </div>
     </main>
   )
@@ -998,17 +1093,24 @@ function AppContent() {
               metaTitle="Program | PRM Palur Utara"
               metaDescription="Informasi program dan kegiatan Pimpinan Ranting Muhammadiyah Palur Utara."
               renderItem={(item) => (
-                <>
-                  {item.gambar && <img src={item.gambar} alt={item.nama} />}
-                  <h2>{item.nama}</h2>
-                  <p>{item.ringkasan}</p>
-                  <p>{item.deskripsi}</p>
-                </>
-              )}
+              <Link
+                to={`/layanan/${item.slug}`}
+                className="program-card-link"
+              >
+                {item.gambar && <img src={item.gambar} alt={item.nama} />}
+                <h2>{item.nama}</h2>
+                <p>{item.ringkasan}</p>
+              </Link>
+            )}
             />
           }
         />
 
+                <Route
+          path="/layanan/:slug"
+          element={<ProgramDetailPage />}
+        />
+        
         <Route
           path="/berita"
           element={<BeritaPage />}
@@ -1030,8 +1132,8 @@ function AppContent() {
           element={<SimplePage title="Kelola Website" description="Dashboard pengelola akan kita lengkapi setelah halaman publik." />}
         />
         <Route
-          path="*"
-          element={<SimplePage title="Halaman tidak ditemukan" description="Halaman yang kamu cari tidak tersedia." />}
+        path="*"
+        element={<NotFoundPage />}
         />
       </Routes>
       <Footer profile={profile} />
