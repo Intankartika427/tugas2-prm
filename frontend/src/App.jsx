@@ -980,6 +980,182 @@ function AgendaPage() {
   )
 }
 
+
+function KontakPage() {
+  const [profile, setProfile] = useState(null)
+  const [form, setForm] = useState({
+    nama: '',
+    email: '',
+    subjek: '',
+    pesan: '',
+  })
+  const [errors, setErrors] = useState({})
+  const [success, setSuccess] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  usePageMeta(
+    'Kontak | PRM Palur Utara',
+    'Hubungi Pimpinan Ranting Muhammadiyah Palur Utara melalui formulir kontak.'
+  )
+
+  useEffect(() => {
+    apiFetch('/profil/')
+      .then((data) => setProfile(getItems(data)[0] || null))
+      .catch((error) => console.error('Gagal mengambil profil:', error))
+  }, [])
+
+  function handleChange(event) {
+    const { name, value } = event.target
+
+    setForm((current) => ({
+      ...current,
+      [name]: value,
+    }))
+
+    setErrors((current) => ({
+      ...current,
+      [name]: '',
+    }))
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    setErrors({})
+    setSuccess('')
+    setLoading(true)
+
+    try {
+      await apiFetch('/pesan/', {
+        method: 'POST',
+        body: JSON.stringify(form),
+      })
+
+      setForm({
+        nama: '',
+        email: '',
+        subjek: '',
+        pesan: '',
+      })
+      setSuccess('Pesan berhasil dikirim. Terima kasih telah menghubungi kami!')
+    } catch (error) {
+      if (error.data && typeof error.data === 'object') {
+        setErrors(error.data)
+      } else {
+        setErrors({
+          umum: error.message || 'Pesan gagal dikirim. Silakan coba lagi.',
+        })
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <main className="inner-page kontak-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">PRM PALUR UTARA</span>
+          <h1>Hubungi Kami</h1>
+        </div>
+      </div>
+
+      <div className="container page-content kontak-layout">
+        <section className="kontak-info">
+          <h2>Informasi Kontak</h2>
+          <p>
+            Silakan hubungi Pimpinan Ranting Muhammadiyah Palur Utara
+            melalui informasi berikut.
+          </p>
+
+          <h3>Alamat</h3>
+          <p>
+            {profile?.alamat || 'Informasi alamat belum tersedia.'}
+          </p>
+
+          <h3>Nomor Telepon</h3>
+          <p>
+            {profile?.nomor_telepon ? (
+              <a href={`tel:${profile.nomor_telepon}`}>
+                {profile.nomor_telepon}
+              </a>
+            ) : (
+              'Informasi nomor telepon belum tersedia.'
+            )}
+          </p>
+
+          <h3>Jam Layanan</h3>
+          <p>Informasi jam layanan belum tersedia.</p>
+        </section>
+
+        <section className="kontak-form-section">
+          <h2>Kirim Pesan</h2>
+          <p>Isi formulir berikut untuk mengirim pesan kepada kami.</p>
+
+          {success && (
+            <p className="kontak-success" role="status">
+              {success}
+            </p>
+          )}
+
+          {errors.umum && (
+            <p className="kontak-error" role="alert">
+              {errors.umum}
+            </p>
+          )}
+
+          <form className="kontak-form" onSubmit={handleSubmit}>
+            <label htmlFor="kontak-nama">Nama</label>
+            <input
+              id="kontak-nama"
+              name="nama"
+              value={form.nama}
+              onChange={handleChange}
+              required
+            />
+            {errors.nama && <p className="kontak-error">{errors.nama}</p>}
+
+            <label htmlFor="kontak-email">Email</label>
+            <input
+              id="kontak-email"
+              name="email"
+              type="email"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+            {errors.email && <p className="kontak-error">{errors.email}</p>}
+
+            <label htmlFor="kontak-subjek">Subjek</label>
+            <input
+              id="kontak-subjek"
+              name="subjek"
+              value={form.subjek}
+              onChange={handleChange}
+              required
+            />
+            {errors.subjek && <p className="kontak-error">{errors.subjek}</p>}
+
+            <label htmlFor="kontak-pesan">Pesan</label>
+            <textarea
+              id="kontak-pesan"
+              name="pesan"
+              rows="5"
+              value={form.pesan}
+              onChange={handleChange}
+              required
+            />
+            {errors.pesan && <p className="kontak-error">{errors.pesan}</p>}
+
+            <button type="submit" disabled={loading}>
+              {loading ? 'Mengirim...' : 'Kirim Pesan'}
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  )
+}
+
 function SimplePage({ title, description }) {
   return (
     <main className="inner-page">
@@ -1247,7 +1423,7 @@ function AppContent() {
         />
         <Route
           path="/kontak"
-          element={<SimplePage title="Pesan Masuk" description="Halaman formulir pesan akan kita lengkapi pada tahap berikutnya." />}
+          element={<KontakPage />}
         />
         <Route
           path="/masuk"

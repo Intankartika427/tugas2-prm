@@ -3222,3 +3222,130 @@ body {
     font-size: 22px;
   }
 }
+
+
+/* HALAMAN KONTAK */
+.kontak-page .kontak-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 48px;
+  align-items: start;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.kontak-page .kontak-info,
+.kontak-page .kontak-form-section {
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.kontak-page .kontak-info h2,
+.kontak-page .kontak-form-section h2 {
+  color: var(--navy);
+  font-size: 24px;
+  margin: 0 0 14px;
+}
+
+.kontak-page .kontak-info h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin: 24px 0 8px;
+}
+
+.kontak-page .kontak-info p,
+.kontak-page .kontak-form-section > p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.kontak-page .kontak-info a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kontak-page .kontak-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.kontak-page .kontak-form label {
+  color: var(--navy);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.kontak-page .kontak-form input,
+.kontak-page .kontak-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--navy);
+  background: #fff;
+}
+
+.kontak-page .kontak-form input:focus,
+.kontak-page .kontak-form textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20, 145, 135, 0.12);
+}
+
+.kontak-page .kontak-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.kontak-page .kontak-form button {
+  border: none;
+  border-radius: 8px;
+  background: var(--teal);
+  color: #fff;
+  padding: 13px 22px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.kontak-page .kontak-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.kontak-page .kontak-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.kontak-page .kontak-success {
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .kontak-page .kontak-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 28px;
+  }
+
+  .kontak-page .kontak-info,
+  .kontak-page .kontak-form-section {
+    padding: 22px;
+  }
+}
