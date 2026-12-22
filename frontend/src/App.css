@@ -2,6 +2,7 @@
 
 :root {
   font-family: 'DM Sans', sans-serif;
+  font-size: 17px;
   color: #172b45;
   background: #ffffff;
   font-synthesis: none;
@@ -16,7 +17,7 @@
   --muted: #718096;
   --surface: #f5f8fa;
   --border: #e5ebf0;
-  --container: 1160px;
+  --container: 1440px;
 }
 
 * {
@@ -138,13 +139,14 @@ img {
 .brand-copy strong {
   color: var(--navy);
   font-family: 'Manrope', sans-serif;
-  font-size: 14px;
+  font-size: 19px;
   letter-spacing: 0.3px;
+  font-weight: 700;
 }
 
 .brand-copy small {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .nav-menu {
@@ -2154,7 +2156,7 @@ img {
 /* HERO BERANDA - FULL WIDTH BANNER */
 .home-hero {
   position: relative;
-  min-height: 430px;
+  min-height: 560px;
   padding: 0;
   overflow: hidden;
   display: flex;
@@ -2193,8 +2195,8 @@ img {
 
 .home-hero-copy p {
   color: rgba(255,255,255,.88);
-  max-width: 490px;
-  font-size: 16px;
+  max-width: 550px;
+  font-size: 19px;
   line-height: 1.8;
 }
 
@@ -2226,7 +2228,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 50%;
 }
 
 @media (max-width: 800px) {
@@ -2391,7 +2393,21 @@ img {
 }
 
 .pengurus-photo {
-  height: 250px;
+  width: 75%;
+  height: 300px;
+  margin: 0 auto;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eef1f2;
+}
+
+.pengurus-photo {
+  width: 75%;
+  max-width: 260px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  margin: 0 auto;
   flex-shrink: 0;
   border-radius: 10px;
   overflow: hidden;
@@ -2406,17 +2422,8 @@ img {
   object-position: center;
 }
 
-.pengurus-card-content {
-  padding: 14px 5px 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  flex: 1;
-}
-
 .pengurus-card-content h2 {
-  margin: 0;
+  margin: 12px 0 0;
   color: #102c49;
   font-size: 17px;
   line-height: 1.5;
@@ -2616,5 +2623,312 @@ img {
     max-width: none;
     margin-top: 12px;
     font-size: 11px;
+  }
+}
+
+/* MEMPERBESAR TEKS HEADER DAN MENU */
+.nav-menu a {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.brand-copy strong {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.brand-copy small {
+  font-size: 15px;
+}
+/* PENYESUAIAN UKURAN FONT SELURUH HALAMAN */
+body {
+  font-size: 17px;
+}
+
+.section-heading h2,
+.profile-copy h2,
+.contact-banner h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.page-heading h1 {
+  font-size: clamp(36px, 5vw, 48px);
+}
+
+.page-heading .section-eyebrow,
+.section-eyebrow {
+  font-size: 13px;
+}
+
+.data-card h2,
+.news-card h3 {
+  font-size: 20px;
+}
+
+.data-card p,
+.page-content > p,
+.profil-info-card > p,
+.announcement-item p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.news-card p,
+.home-news .news-card p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.news-card time,
+.news-card small,
+.data-card small {
+  font-size: 14px;
+}
+
+.pengurus-card-content h2 {
+  font-size: 19px;
+}
+
+.pengurus-card-content p,
+.pengurus-card-content small {
+  font-size: 15px;
+}
+
+.program-data-grid .data-card h2 {
+  font-size: 21px;
+}
+
+.program-data-grid .data-card p {
+  font-size: 16px;
+}
+
+.agenda-info h3 {
+  font-size: 18px;
+}
+
+.agenda-info > span {
+  font-size: 15px;
+}
+
+.gallery-caption strong {
+  font-size: 14px;
+}
+
+.gallery-caption small {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .section-heading h2,
+  .profile-copy h2,
+  .contact-banner h2 {
+    font-size: 27px;
+  }
+
+  .page-heading h1 {
+    font-size: 34px;
+  }
+
+  .data-card p,
+  .page-content > p,
+  .profil-info-card > p,
+  .announcement-item p,
+  .program-data-grid .data-card p {
+    font-size: 15px;
+  }
+
+  .data-card h2,
+  .news-card h3,
+  .program-data-grid .data-card h2 {
+    font-size: 18px;
+  }
+}
+
+/* PENYESUAIAN FONT KHUSUS DESKTOP */
+@media (min-width: 601px) {
+  body {
+    font-size: 17px;
+  }
+
+  .nav-menu a {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .brand-copy strong {
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .brand-copy small {
+    font-size: 15px;
+  }
+
+  .section-heading h2,
+  .profile-copy h2,
+  .contact-banner h2 {
+    font-size: clamp(28px, 3vw, 38px);
+  }
+
+  .page-heading h1 {
+    font-size: clamp(40px, 5vw, 52px);
+  }
+
+  .section-eyebrow {
+    font-size: 13px;
+  }
+
+  .data-card h2,
+  .news-card h3 {
+    font-size: 22px;
+  }
+
+  .data-card p,
+  .page-content > p,
+  .profil-info-card > p,
+  .announcement-item p,
+  .program-data-grid .data-card p {
+    font-size: 18px;
+    line-height: 1.9;
+  }
+
+  .news-card p,
+  .home-news .news-card p {
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  .data-card small {
+    font-size: 14px;
+  }
+
+  .profil-card-heading h3,
+  .pengurus-card-content h2 {
+    font-size: 21px;
+  }
+
+  .pengurus-card-content p,
+  .pengurus-card-content small {
+    font-size: 16px;
+  }
+
+  .program-data-grid .data-card h2 {
+    font-size: 22px;
+  }
+
+  .agenda-info h3 {
+    font-size: 20px;
+  }
+
+  .agenda-info > span {
+    font-size: 16px;
+  }
+
+  .gallery-caption strong {
+    font-size: 14px;
+  }
+
+  .gallery-caption small {
+    font-size: 13px;
+  }
+
+  .footer {
+    font-size: 16px;
+  }
+
+  .footer h3 {
+    font-size: 22px;
+  }
+
+  .footer p,
+  .footer a,
+  .footer li {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .footer-attribution {
+    font-size: 13px !important;
+  }
+
+  .footer-disclaimer p {
+    font-size: 13px !important;
+    line-height: 1.6;
+  }
+
+  .footer-disclaimer p:last-child {
+    font-size: 12px !important;
+  }
+}
+
+/* Ukuran disclaimer dan copyright paling bawah */
+.footer-disclaimer p {
+  font-size: 16px !important;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.footer-disclaimer p:last-child {
+  font-size: 15px !important;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .footer-disclaimer p {
+    font-size: 14px !important;
+  }
+
+  .footer-disclaimer p:last-child {
+    font-size: 13px !important;
+  }
+}
+
+/* Ukuran teks footer utama */
+.footer p,
+.footer a,
+.footer li {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Disclaimer dan copyright lebih kecil */
+.footer-disclaimer p {
+  font-size: 13px !important;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.footer-disclaimer p:last-child {
+  font-size: 12px !important;
+  font-weight: 500;
+}
+
+/* PERAPIAN FOOTER DAN HEADER KHUSUS HP */
+@media (max-width: 600px) {
+  /* Nama organisasi di header */
+  .brand-copy strong {
+    font-size: 15px !important;
+    line-height: 1.35;
+  }
+
+  .brand-copy small {
+    font-size: 12px !important;
+  }
+
+  /* Jarak antarbagian footer */
+  .footer-grid {
+    gap: 20px !important;
+  }
+
+  /* Sejajarkan Hubungi Kami dan Tautan Terkait
+     dengan teks identitas organisasi */
+  .footer-grid > div:not(.footer-brand) {
+    padding-left: 84px;
+    box-sizing: border-box;
+  }
+
+  /* Kurangi jarak atribusi logo */
+  .footer-brand-info .footer-attribution {
+    margin-top: 8px;
   }
 }
