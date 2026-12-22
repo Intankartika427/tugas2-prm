@@ -3133,3 +3133,92 @@ body {
     font-size: 22px;
   }
 }
+
+/* TAMPILAN HALAMAN AGENDA */
+.agenda-page .agenda-section {
+  margin-bottom: 52px;
+}
+
+.agenda-page .agenda-section > h2 {
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 26px;
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal-light);
+}
+
+.agenda-page .agenda-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.agenda-page .agenda-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.agenda-page .agenda-card > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: contain;
+  background: #f1f5f9;
+  padding: 0;
+}
+
+.agenda-page .agenda-card:not(:has(> img))::before {
+  content: "Poster belum tersedia";
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 3;
+  background: #f1f5f9;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.agenda-page .agenda-info {
+  padding: 18px;
+}
+
+.agenda-page .agenda-info h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  color: var(--navy);
+}
+
+.agenda-page .agenda-info p,
+.agenda-page .agenda-info > span {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .agenda-page .agenda-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .agenda-page .agenda-list {
+    grid-template-columns: 1fr;
+  }
+
+  .agenda-page .agenda-section > h2 {
+    font-size: 22px;
+  }
+}

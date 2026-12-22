@@ -23,6 +23,7 @@ const navigation = [
 function getItems(data) {
   if (Array.isArray(data)) return data
   if (Array.isArray(data?.results)) return data.results
+  if (Array.isArray(data?.value)) return data.value
   if (data && typeof data === 'object') return [data]
   return []
 }
@@ -859,6 +860,126 @@ function ProgramDetailPage() {
   )
 }
 
+function AgendaPage() {
+  const [agendas, setAgendas] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  usePageMeta(
+    'Agenda | PRM Palur Utara',
+    'Informasi agenda kegiatan yang akan datang dan sudah terlaksana di PRM Palur Utara.'
+  )
+
+  useEffect(() => {
+    let active = true
+
+    apiFetch('/agenda/')
+      .then((data) => {
+        if (active) {
+          setAgendas(
+            getItems(data).sort(
+              (a, b) =>
+                new Date(a.waktu_mulai) - new Date(b.waktu_mulai)
+            )
+          )
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setError('Agenda belum dapat dimuat. Silakan coba lagi.')
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const sekarang = new Date()
+
+  const agendaAkanDatang = agendas.filter(
+    (item) => new Date(item.waktu_mulai) >= sekarang
+  )
+
+  const agendaTerlaksana = agendas
+  .filter((item) => new Date(item.waktu_mulai) < sekarang)
+  .reverse()
+  .sort((a, b) => {
+    const aTarling = a.nama.toLowerCase().includes('tarling')
+    const bTarling = b.nama.toLowerCase().includes('tarling')
+
+    return Number(aTarling) - Number(bTarling)
+  })
+
+  const renderAgenda = (items, pesanKosong) => (
+    items.length ? (
+      <div className="agenda-list">
+        {items.map((item) => (
+          <article className="agenda-card" key={item.id}>
+            {item.foto && (
+              <img src={item.foto} alt={item.nama} />
+            )}
+            <div className="agenda-info">
+              <h3>{item.nama}</h3>
+              <p>{formatDate(item.waktu_mulai)}</p>
+              <p>
+                {new Date(item.waktu_mulai).toLocaleTimeString('id-ID', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })} WIB
+              </p>
+              {item.tempat && <span>{item.tempat}</span>}
+              {item.deskripsi && <p>{item.deskripsi}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <EmptyState>{pesanKosong}</EmptyState>
+    )
+  )
+
+  return (
+    <main className="inner-page agenda-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">PRM PALUR UTARA</span>
+          <h1>Agenda Kegiatan</h1>
+        </div>
+      </div>
+
+      <div className="container page-content">
+        {loading ? (
+          <LoadingState />
+        ) : error ? (
+          <ErrorState message={error} />
+        ) : (
+          <>
+            <section className="agenda-section">
+              <h2>Agenda Akan Datang</h2>
+              {renderAgenda(
+                agendaAkanDatang,
+                'Belum ada agenda mendatang.'
+              )}
+            </section>
+
+            <section className="agenda-section">
+              <h2>Agenda Sudah Terlaksana</h2>
+              {renderAgenda(
+                agendaTerlaksana,
+                'Belum ada agenda yang terlaksana.'
+              )}
+            </section>
+          </>
+        )}
+      </div>
+    </main>
+  )
+}
+
 function SimplePage({ title, description }) {
   return (
     <main className="inner-page">
@@ -1106,11 +1227,16 @@ function AppContent() {
           }
         />
 
-                <Route
+          <Route
           path="/layanan/:slug"
           element={<ProgramDetailPage />}
         />
-        
+
+        <Route
+          path="/agenda"
+          element={<AgendaPage />}
+        />
+
         <Route
           path="/berita"
           element={<BeritaPage />}
