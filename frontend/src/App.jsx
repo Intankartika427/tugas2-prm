@@ -603,15 +603,13 @@ function AppContent() {
                     <p>{item.deskripsi || 'Informasi deskripsi belum tersedia.'}</p>
                   </section>
 
-                  {item.sejarah && (
-                    <section className="profil-info-card">
-                      <div className="profil-card-heading">
-                        <span className="profil-icon">02</span>
-                        <h3>Sejarah Organisasi</h3>
-                      </div>
-                      <p>{item.sejarah}</p>
-                    </section>
-                  )}
+                  <section className="profil-info-card">
+                    <div className="profil-card-heading">
+                      <span className="profil-icon">02</span>
+                      <h3>Sejarah Organisasi</h3>
+                    </div>
+                    <p>{item.sejarah || 'Belum tersedia.'}</p>
+                  </section>
 
                   {item.visi && (
                     <section className="profil-info-card profil-visi">
