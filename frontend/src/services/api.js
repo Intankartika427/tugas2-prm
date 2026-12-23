@@ -14,17 +14,57 @@ export async function apiFetch(endpoint, options = {}) {
 
   const isFormData = fetchOptions.body instanceof FormData
 
-  const response = await fetch(
-    `${API_URL}${endpoint}`,
-    {
+  async function sendRequest(accessToken) {
+    return fetch(`${API_URL}${endpoint}`, {
       ...fetchOptions,
       headers: {
         ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
         ...headers,
       },
+    })
+  }
+
+  let accessToken = token
+  let response = await sendRequest(accessToken)
+
+  // Jika access token kedaluwarsa, coba perbarui dengan refresh token.
+  if (response.status === 401 && accessToken) {
+    const refreshToken = sessionStorage.getItem('refreshToken')
+
+    if (refreshToken) {
+      try {
+        const refreshResponse = await fetch(
+          `${API_URL}/auth/token/refresh/`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ refresh: refreshToken }),
+          }
+        )
+
+        if (!refreshResponse.ok) {
+          throw new Error('Refresh token tidak berlaku.')
+        }
+
+        const refreshData = await refreshResponse.json()
+
+        accessToken = refreshData.access
+        sessionStorage.setItem('accessToken', accessToken)
+
+        // Ulangi permintaan dengan access token yang baru.
+        response = await sendRequest(accessToken)
+      } catch {
+        sessionStorage.removeItem('accessToken')
+        sessionStorage.removeItem('refreshToken')
+
+        window.location.href = '/masuk'
+        throw new Error('Sesi login berakhir. Silakan login kembali.')
+      }
     }
-  )
+  }
 
   if (response.status === 204) {
     return null

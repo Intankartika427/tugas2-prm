@@ -3349,3 +3349,344 @@ body {
     padding: 22px;
   }
 }
+
+
+/* PERAPIAN HEADER DESKTOP */
+@media (min-width: 901px) {
+  .navbar {
+    gap: 20px;
+    min-height: 76px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 10px;
+    flex-shrink: 1;
+  }
+
+  .brand-logo,
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-copy strong {
+    font-size: 17px !important;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .brand-copy small {
+    font-size: 12px !important;
+  }
+
+  .nav-menu {
+    gap: 18px;
+    flex-shrink: 0;
+  }
+
+  .nav-menu a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+
+/* HALAMAN LOGIN ADMIN */
+.login-page .page-content {
+  display: flex;
+  justify-content: center;
+  padding-top: 55px;
+  padding-bottom: 75px;
+}
+
+.login-page .login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e5eaf0;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(15, 35, 55, 0.06);
+}
+
+.login-page .login-card h2 {
+  color: var(--navy);
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+
+.login-page .login-card > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.login-page .kontak-form {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .login-page .login-card {
+    padding: 23px;
+  }
+}
+
+
+/* PERBAIKAN FORM LOGIN */
+.login-page .kontak-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.login-page .kontak-form label {
+  color: var(--navy);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.login-page .kontak-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--navy);
+  background: #fff;
+}
+
+.login-page .kontak-form input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20, 145, 135, 0.12);
+}
+
+.login-page .kontak-form button {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: var(--teal);
+  color: white;
+  padding: 13px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* TABEL DASHBOARD ADMIN */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  background: #fff;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table-wrapper th {
+  background: #f1f5f9;
+  color: #173653;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.table-wrapper td {
+  color: #334155;
+  font-size: 14px;
+}
+
+.table-wrapper tbody tr:hover {
+  background: #f8fafc;
+}
+
+.table-wrapper tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* FORM DASHBOARD ADMIN */
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.admin-heading h2 {
+  margin-bottom: 6px;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  margin-bottom: 30px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.admin-form h3 {
+  margin-bottom: 12px;
+  color: #173653;
+}
+
+.admin-form label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-form select:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+
+.admin-form-actions,
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.admin-actions button {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-actions button:hover {
+  background: #f1f5f9;
+}
+
+@media (max-width: 600px) {
+  .admin-heading {
+    align-items: flex-start;
+  }
+
+  .admin-form {
+    padding: 16px;
+  }
+}
+
+/* PRATINJAU FOTO BERITA DI DASHBOARD */
+.admin-image-preview {
+  margin: 8px 0 12px;
+}
+
+.admin-image-preview p {
+  margin-bottom: 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-image-preview img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+
+/* Filter dan pencarian berita admin */
+.admin-filters {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 16px;
+  flex-wrap: wrap;
+}
+
+.admin-filters input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.admin-filters input,
+.admin-filters select {
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+/* Pagination berita admin */
+.admin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.admin-pagination button {
+  padding: 9px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-pagination button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.admin-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-pagination span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .admin-filters {
+    flex-direction: column;
+  }
+
+  .admin-filters input,
+  .admin-filters select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

@@ -4,6 +4,7 @@ import {
   Route,
   NavLink,
   Link,
+  Navigate,
   useParams,
   useSearchParams,
 } from 'react-router-dom'
@@ -1156,6 +1157,488 @@ function KontakPage() {
   )
 }
 
+
+function LoginPage() {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    setError('')
+    setLoading(true)
+
+    try {
+      const data = await apiFetch('/auth/token/', {
+        method: 'POST',
+        body: JSON.stringify({ username, password }),
+      })
+
+      sessionStorage.setItem('accessToken', data.access)
+      sessionStorage.setItem('refreshToken', data.refresh)
+
+      window.location.href = '/kelola'
+    } catch (err) {
+      setError(
+        err.data?.detail || 'Username atau password tidak sesuai.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  usePageMeta(
+    'Masuk Admin | PRM Palur Utara',
+    'Halaman login administrator PRM Palur Utara.'
+  )
+
+  return (
+    <main className="inner-page login-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">AREA PENGELOLA</span>
+          <h1>Masuk Admin</h1>
+        </div>
+      </div>
+
+      <div className="container page-content">
+        <section className="login-card">
+          <h2>Login Administrator</h2>
+          <p>Masukkan akun administrator untuk melanjutkan.</p>
+
+          {error && (
+            <p className="kontak-error" role="alert">{error}</p>
+          )}
+
+          <form className="kontak-form" onSubmit={handleSubmit}>
+            <label htmlFor="admin-username">Username</label>
+            <input
+              id="admin-username"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              autoComplete="username"
+              required
+            />
+
+            <label htmlFor="admin-password">Password</label>
+            <input
+              id="admin-password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              autoComplete="current-password"
+              required
+            />
+
+            <button type="submit" disabled={loading}>
+              {loading ? 'Memeriksa...' : 'Masuk'}
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  )
+}
+
+function AdminDashboard() {
+  const [berita, setBerita] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [formOpen, setFormOpen] = useState(false)
+  const [editing, setEditing] = useState(null)
+  const [saving, setSaving] = useState(false)
+    const [searchTerm, setSearchTerm] = useState('')
+  const [statusFilter, setStatusFilter] = useState('semua')
+  const [currentPage, setCurrentPage] = useState(1)
+
+  const pageSize = 5
+
+  const filteredBerita = berita.filter((item) => {
+    const cocokJudul = (item.judul || '')
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase())
+
+    const cocokStatus =
+      statusFilter === 'semua' || item.status === statusFilter
+
+    return cocokJudul && cocokStatus
+  })
+
+  const totalPages = Math.ceil(filteredBerita.length / pageSize)
+
+  const paginatedBerita = filteredBerita.slice(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
+  )
+  const [form, setForm] = useState({
+    judul: '',
+    ringkasan: '',
+    isi: '',
+    tanggal: '',
+    status: 'draft',
+    foto_sampul: null,
+  })
+
+  usePageMeta(
+    'Kelola Website | PRM Palur Utara',
+    'Dashboard pengelolaan berita PRM Palur Utara.'
+  )
+
+  async function loadBerita() {
+    setLoading(true)
+    setError('')
+
+    try {
+      const token = sessionStorage.getItem('accessToken')
+      const data = await apiFetch('/kelola/berita/', { token })
+      setBerita(getItems(data))
+    } catch (err) {
+      setError(err.data?.detail || 'Gagal memuat daftar berita.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    loadBerita()
+  }, [])
+
+  function resetForm() {
+    setForm({
+      judul: '',
+      ringkasan: '',
+      isi: '',
+      tanggal: '',
+      status: 'draft',
+      foto_sampul: null,
+    })
+    setEditing(null)
+    setFormOpen(false)
+  }
+
+  function handleChange(event) {
+    const { name, value, files } = event.target
+
+    setForm((current) => ({
+      ...current,
+      [name]: files ? files[0] : value,
+    }))
+  }
+
+  function startEdit(item) {
+    setEditing(item)
+    setForm({
+      judul: item.judul || '',
+      ringkasan: item.ringkasan || '',
+      isi: item.isi || '',
+      tanggal: item.tanggal || '',
+      status: item.status || 'draft',
+      foto_sampul: null,
+    })
+    setFormOpen(true)
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    setSaving(true)
+    setError('')
+
+    const token = sessionStorage.getItem('accessToken')
+    const formData = new FormData()
+
+    formData.append('judul', form.judul)
+    formData.append('ringkasan', form.ringkasan)
+    formData.append('isi', form.isi)
+    formData.append('tanggal', form.tanggal)
+    formData.append('status', form.status)
+
+    if (form.foto_sampul) {
+      formData.append('foto_sampul', form.foto_sampul)
+    }
+
+    try {
+      await apiFetch(
+        editing
+          ? `/kelola/berita/${editing.slug}/`
+          : '/kelola/berita/',
+        {
+          method: editing ? 'PATCH' : 'POST',
+          token,
+          body: formData,
+        }
+      )
+
+      resetForm()
+      await loadBerita()
+    } catch (err) {
+      const details = err.data
+      if (details && typeof details === 'object') {
+        const messages = Object.entries(details)
+          .map(([field, value]) => `${field}: ${Array.isArray(value) ? value.join(', ') : value}`)
+          .join(' | ')
+        setError(messages || 'Gagal menyimpan berita.')
+      } else {
+        setError(err.message || 'Gagal menyimpan berita.')
+      }
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleDelete(item) {
+    const confirmed = window.confirm(
+      `Yakin ingin menghapus berita "${item.judul}"?`
+    )
+
+    if (!confirmed) return
+
+    try {
+      const token = sessionStorage.getItem('accessToken')
+      await apiFetch(`/kelola/berita/${item.slug}/`, {
+        method: 'DELETE',
+        token,
+      })
+      await loadBerita()
+    } catch (err) {
+      setError(err.message || 'Gagal menghapus berita.')
+    }
+  }
+
+  return (
+    <main className="inner-page">
+      <div className="page-heading">
+        <div className="container">
+          <span className="section-eyebrow">PRM PALUR UTARA</span>
+          <h1>Kelola Website</h1>
+        </div>
+      </div>
+
+      <div className="container page-content">
+        <div className="admin-heading">
+          <div>
+            <h2>Kelola Berita</h2>
+            <p>Daftar berita, termasuk berita yang masih berupa draft.</p>
+          </div>
+
+          <button
+            type="button"
+            className="button button-primary"
+            onClick={() => {
+              resetForm()
+              setFormOpen(true)
+            }}
+          >
+            + Tambah Berita
+          </button>
+        </div>
+
+        {formOpen && (
+          <form className="admin-form" onSubmit={handleSubmit}>
+            <h3>{editing ? 'Edit Berita' : 'Tambah Berita'}</h3>
+
+            <label htmlFor="berita-judul">Judul</label>
+            <input
+              id="berita-judul"
+              name="judul"
+              value={form.judul}
+              onChange={handleChange}
+              required
+            />
+
+            <label htmlFor="berita-ringkasan">Ringkasan</label>
+            <textarea
+              id="berita-ringkasan"
+              name="ringkasan"
+              value={form.ringkasan}
+              onChange={handleChange}
+              rows="3"
+            />
+
+            <label htmlFor="berita-isi">Isi Berita</label>
+            <textarea
+              id="berita-isi"
+              name="isi"
+              value={form.isi}
+              onChange={handleChange}
+              rows="7"
+            />
+
+            <label htmlFor="berita-tanggal">Tanggal</label>
+            <input
+              id="berita-tanggal"
+              type="date"
+              name="tanggal"
+              value={form.tanggal}
+              onChange={handleChange}
+              required
+            />
+
+            <label htmlFor="berita-status">Status</label>
+            <select
+              id="berita-status"
+              name="status"
+              value={form.status}
+              onChange={handleChange}
+            >
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+
+            <label htmlFor="berita-foto">Foto Sampul</label>
+
+            {editing?.foto_sampul && (
+              <div className="admin-image-preview">
+                <p>Foto sampul saat ini:</p>
+                <img
+                  src={editing.foto_sampul}
+                  alt={`Foto sampul ${editing.judul}`}
+                />
+              </div>
+            )}
+
+            <input
+              id="berita-foto"
+              type="file"
+              name="foto_sampul"
+              accept="image/*"
+              onChange={handleChange}
+            />
+            <div className="admin-form-actions">
+              <button
+                type="submit"
+                className="button button-primary"
+                disabled={saving}
+              >
+                {saving ? 'Menyimpan...' : 'Simpan Berita'}
+              </button>
+
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={resetForm}
+                disabled={saving}
+              >
+                Batal
+              </button>
+            </div>
+          </form>
+        )}
+
+        {error && <p role="alert">{error}</p>}
+                {!loading && berita.length > 0 && (
+          <div className="admin-filters">
+            <input
+              type="search"
+              placeholder="Cari judul berita..."
+              value={searchTerm}
+              onChange={(event) => {
+                setSearchTerm(event.target.value)
+                setCurrentPage(1)
+              }}
+              aria-label="Cari judul berita"
+            />
+
+            <select
+              value={statusFilter}
+              onChange={(event) => {
+                setStatusFilter(event.target.value)
+                setCurrentPage(1)
+              }}
+              aria-label="Filter status berita"
+            >
+              <option value="semua">Semua Status</option>
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+        )}
+
+        {loading && <p>Memuat daftar berita...</p>}
+
+                        {!loading && berita.length === 0 && (
+          <p>Belum ada berita.</p>
+        )}
+
+        {!loading && berita.length > 0 && filteredBerita.length === 0 && (
+          <p>Berita yang dicari tidak ditemukan.</p>
+        )}
+
+        {!loading && filteredBerita.length > 0 && (
+          <>
+            <p>
+              Menampilkan {paginatedBerita.length} dari {filteredBerita.length} berita.
+            </p>
+
+            <div className="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {paginatedBerita.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.judul}</td>
+                      <td>{formatDate(item.tanggal)}</td>
+                      <td>
+                        {item.status === 'published' ? 'Published' : 'Draft'}
+                      </td>
+                      <td>
+                        <div className="admin-actions">
+                          <button
+                            type="button"
+                            onClick={() => startEdit(item)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(item)}
+                          >
+                            Hapus
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {totalPages > 1 && (
+              <div className="admin-pagination">
+                <button
+                  type="button"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage((page) => page - 1)}
+                >
+                  Sebelumnya
+                </button>
+
+                <span>
+                  Halaman {currentPage} dari {totalPages}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                >
+                  Berikutnya
+                </button>
+              </div>
+            )}
+          </>
+        )}
+        </div>
+    </main>
+  )
+}
 function SimplePage({ title, description }) {
   return (
     <main className="inner-page">
@@ -1269,6 +1752,45 @@ function Footer({ profile }) {
       </div>
     </footer>
   )
+}
+
+function ProtectedRoute({ children }) {
+  const [status, setStatus] = useState('checking')
+
+  useEffect(() => {
+    const token = sessionStorage.getItem('accessToken')
+
+    if (!token) {
+      setStatus('denied')
+      return
+    }
+
+    let active = true
+
+    apiFetch('/kelola/pesan/', { token })
+      .then(() => {
+        if (active) setStatus('allowed')
+      })
+      .catch(() => {
+        sessionStorage.removeItem('accessToken')
+        sessionStorage.removeItem('refreshToken')
+        if (active) setStatus('denied')
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  if (status === 'checking') {
+    return <main className="inner-page">Memeriksa akses admin...</main>
+  }
+
+  if (status === 'denied') {
+    return <Navigate to="/masuk" replace />
+  }
+
+  return children
 }
 
 function AppContent() {
@@ -1427,11 +1949,15 @@ function AppContent() {
         />
         <Route
           path="/masuk"
-          element={<SimplePage title="Masuk Admin" description="Halaman login pengelola akan kita lengkapi pada tahap dashboard." />}
+          element={<LoginPage />}
         />
         <Route
           path="/kelola"
-          element={<SimplePage title="Kelola Website" description="Dashboard pengelola akan kita lengkapi setelah halaman publik." />}
+          element={
+            <ProtectedRoute>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
         />
         <Route
         path="*"
