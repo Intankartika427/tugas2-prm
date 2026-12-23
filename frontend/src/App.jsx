@@ -1241,6 +1241,7 @@ function LoginPage() {
   )
 }
 
+
 function AdminDashboard() {
   const [berita, setBerita] = useState([])
   const [loading, setLoading] = useState(true)
@@ -1248,7 +1249,14 @@ function AdminDashboard() {
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState(null)
   const [saving, setSaving] = useState(false)
-    const [searchTerm, setSearchTerm] = useState('')
+
+  const [pesanMasuk, setPesanMasuk] = useState([])
+  const [pesanLoading, setPesanLoading] = useState(true)
+  const [pesanError, setPesanError] = useState('')
+  const [pesanTerpilih, setPesanTerpilih] = useState(null)
+  const [memperbaruiPesan, setMemperbaruiPesan] = useState(false)
+
+  const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('semua')
   const [currentPage, setCurrentPage] = useState(1)
 
@@ -1271,6 +1279,11 @@ function AdminDashboard() {
     (currentPage - 1) * pageSize,
     currentPage * pageSize
   )
+
+  const jumlahBelumDibaca = pesanMasuk.filter(
+    (item) => !item.sudah_dibaca
+  ).length
+
   const [form, setForm] = useState({
     judul: '',
     ringkasan: '',
@@ -1282,7 +1295,7 @@ function AdminDashboard() {
 
   usePageMeta(
     'Kelola Website | PRM Palur Utara',
-    'Dashboard pengelolaan berita PRM Palur Utara.'
+    'Dashboard pengelolaan berita dan pesan PRM Palur Utara.'
   )
 
   async function loadBerita() {
@@ -1294,14 +1307,32 @@ function AdminDashboard() {
       const data = await apiFetch('/kelola/berita/', { token })
       setBerita(getItems(data))
     } catch (err) {
-      setError(err.data?.detail || 'Gagal memuat daftar berita.')
+      setError(err.data?.detail || err.message || 'Gagal memuat daftar berita.')
     } finally {
       setLoading(false)
     }
   }
 
+  async function loadPesanMasuk() {
+    setPesanLoading(true)
+    setPesanError('')
+
+    try {
+      const token = sessionStorage.getItem('accessToken')
+      const data = await apiFetch('/kelola/pesan/', { token })
+      setPesanMasuk(getItems(data))
+    } catch (err) {
+      setPesanError(
+        err.data?.detail || err.message || 'Gagal memuat pesan masuk.'
+      )
+    } finally {
+      setPesanLoading(false)
+    }
+  }
+
   useEffect(() => {
     loadBerita()
+    loadPesanMasuk()
   }, [])
 
   function resetForm() {
@@ -1373,10 +1404,14 @@ function AdminDashboard() {
       await loadBerita()
     } catch (err) {
       const details = err.data
+
       if (details && typeof details === 'object') {
         const messages = Object.entries(details)
-          .map(([field, value]) => `${field}: ${Array.isArray(value) ? value.join(', ') : value}`)
+          .map(([field, value]) =>
+            `${field}: ${Array.isArray(value) ? value.join(', ') : value}`
+          )
           .join(' | ')
+
         setError(messages || 'Gagal menyimpan berita.')
       } else {
         setError(err.message || 'Gagal menyimpan berita.')
@@ -1395,13 +1430,84 @@ function AdminDashboard() {
 
     try {
       const token = sessionStorage.getItem('accessToken')
+
       await apiFetch(`/kelola/berita/${item.slug}/`, {
         method: 'DELETE',
         token,
       })
+
       await loadBerita()
     } catch (err) {
       setError(err.message || 'Gagal menghapus berita.')
+    }
+  }
+
+  async function handleTandaiDibaca(item) {
+    if (item.sudah_dibaca) return
+
+    setMemperbaruiPesan(true)
+    setPesanError('')
+
+    try {
+      const token = sessionStorage.getItem('accessToken')
+
+      await apiFetch(`/kelola/pesan/${item.id}/`, {
+        method: 'PATCH',
+        token,
+        body: JSON.stringify({
+          sudah_dibaca: true,
+        }),
+      })
+
+      setPesanMasuk((current) =>
+        current.map((pesan) =>
+          pesan.id === item.id
+            ? { ...pesan, sudah_dibaca: true }
+            : pesan
+        )
+      )
+
+      setPesanTerpilih((current) =>
+        current?.id === item.id
+          ? { ...current, sudah_dibaca: true }
+          : current
+      )
+    } catch (err) {
+      setPesanError(err.message || 'Gagal memperbarui status pesan.')
+    } finally {
+      setMemperbaruiPesan(false)
+    }
+  }
+
+  async function handleHapusPesan(item) {
+    const confirmed = window.confirm(
+      `Yakin ingin menghapus pesan dari ${item.nama}?`
+    )
+
+    if (!confirmed) return
+
+    setMemperbaruiPesan(true)
+    setPesanError('')
+
+    try {
+      const token = sessionStorage.getItem('accessToken')
+
+      await apiFetch(`/kelola/pesan/${item.id}/`, {
+        method: 'DELETE',
+        token,
+      })
+
+      setPesanMasuk((current) =>
+        current.filter((pesan) => pesan.id !== item.id)
+      )
+
+      if (pesanTerpilih?.id === item.id) {
+        setPesanTerpilih(null)
+      }
+    } catch (err) {
+      setPesanError(err.message || 'Gagal menghapus pesan.')
+    } finally {
+      setMemperbaruiPesan(false)
     }
   }
 
@@ -1415,6 +1521,8 @@ function AdminDashboard() {
       </div>
 
       <div className="container page-content">
+
+        {/* KELOLA BERITA */}
         <div className="admin-heading">
           <div>
             <h2>Kelola Berita</h2>
@@ -1504,6 +1612,7 @@ function AdminDashboard() {
               accept="image/*"
               onChange={handleChange}
             />
+
             <div className="admin-form-actions">
               <button
                 type="submit"
@@ -1526,7 +1635,8 @@ function AdminDashboard() {
         )}
 
         {error && <p role="alert">{error}</p>}
-                {!loading && berita.length > 0 && (
+
+        {!loading && berita.length > 0 && (
           <div className="admin-filters">
             <input
               type="search"
@@ -1556,7 +1666,7 @@ function AdminDashboard() {
 
         {loading && <p>Memuat daftar berita...</p>}
 
-                        {!loading && berita.length === 0 && (
+        {!loading && berita.length === 0 && (
           <p>Belum ada berita.</p>
         )}
 
@@ -1635,10 +1745,169 @@ function AdminDashboard() {
             )}
           </>
         )}
-        </div>
+
+        {/* PESAN MASUK */}
+        <section className="admin-messages">
+          <div className="admin-heading">
+            <div>
+              <h2>Pesan Masuk</h2>
+              <p>
+                {jumlahBelumDibaca} pesan belum dibaca dari{' '}
+                {pesanMasuk.length} pesan.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={loadPesanMasuk}
+              disabled={pesanLoading}
+            >
+              {pesanLoading ? 'Memuat...' : 'Muat Ulang'}
+            </button>
+          </div>
+
+          {pesanError && (
+            <p role="alert">{pesanError}</p>
+          )}
+
+          {pesanLoading && (
+            <p>Memuat pesan masuk...</p>
+          )}
+
+          {!pesanLoading && pesanMasuk.length === 0 && (
+            <p>Belum ada pesan masuk.</p>
+          )}
+
+          {!pesanLoading && pesanMasuk.length > 0 && (
+            <div className="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Nama</th>
+                    <th>Subjek</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {pesanMasuk.map((item) => (
+                    <tr
+                      key={item.id}
+                      className={!item.sudah_dibaca ? 'message-unread' : ''}
+                    >
+                      <td>
+                        {!item.sudah_dibaca
+                          ? 'Belum dibaca'
+                          : 'Sudah dibaca'}
+                      </td>
+                      <td>{item.nama}</td>
+                      <td>{item.subjek}</td>
+                      <td>{formatDate(item.tanggal_kirim)}</td>
+                      <td>
+                        <div className="admin-actions">
+                          <button
+                            type="button"
+                            onClick={() => setPesanTerpilih(item)}
+                          >
+                            Detail
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleTandaiDibaca(item)}
+                            disabled={item.sudah_dibaca || memperbaruiPesan}
+                          >
+                            Tandai dibaca
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleHapusPesan(item)}
+                            disabled={memperbaruiPesan}
+                          >
+                            Hapus
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {pesanTerpilih && (
+            <div className="admin-form message-detail">
+              <h3>Detail Pesan</h3>
+
+              <p>
+                <strong>Nama:</strong> {pesanTerpilih.nama}
+              </p>
+
+              <p>
+                <strong>Email:</strong>{' '}
+                <a href={`mailto:${pesanTerpilih.email}`}>
+                  {pesanTerpilih.email}
+                </a>
+              </p>
+
+              <p>
+                <strong>Subjek:</strong> {pesanTerpilih.subjek}
+              </p>
+
+              <p>
+                <strong>Tanggal kirim:</strong>{' '}
+                {formatDate(pesanTerpilih.tanggal_kirim)}
+              </p>
+
+              <p>
+                <strong>Status:</strong>{' '}
+                {pesanTerpilih.sudah_dibaca
+                  ? 'Sudah dibaca'
+                  : 'Belum dibaca'}
+              </p>
+
+              <div>
+                <strong>Isi pesan:</strong>
+                <p className="message-content">
+                  {pesanTerpilih.pesan}
+                </p>
+              </div>
+
+              <div className="admin-form-actions">
+                {!pesanTerpilih.sudah_dibaca && (
+                  <button
+                    type="button"
+                    className="button button-primary"
+                    onClick={() => handleTandaiDibaca(pesanTerpilih)}
+                    disabled={memperbaruiPesan}
+                  >
+                    {memperbaruiPesan
+                      ? 'Memperbarui...'
+                      : 'Tandai Sudah Dibaca'}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={() => setPesanTerpilih(null)}
+                >
+                  Tutup Detail
+                </button>
+              </div>
+            </div>
+          )}
+        </section>
+
+      </div>
     </main>
   )
 }
+
 function SimplePage({ title, description }) {
   return (
     <main className="inner-page">
