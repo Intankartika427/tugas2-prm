@@ -3690,3 +3690,15 @@ body {
     box-sizing: border-box;
   }
 }
+
+.page-heading .admin-heading .button-secondary {
+  background-color: #ffffff;
+  color: #7b3f16;
+  border: 2px solid #ffffff;
+  opacity: 1;
+}
+
+.page-heading .admin-heading .button-secondary:hover {
+  background-color: #7b3f16;
+  color: #ffffff;
+}

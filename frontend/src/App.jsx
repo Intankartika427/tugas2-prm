@@ -7,6 +7,7 @@ import {
   Navigate,
   useParams,
   useSearchParams,
+  useNavigate,
 } from 'react-router-dom'
 import { apiFetch } from './services/api'
 import './App.css'
@@ -1243,6 +1244,19 @@ function LoginPage() {
 
 
 function AdminDashboard() {
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    const yakin = window.confirm('Yakin ingin keluar dari dashboard?')
+
+    if (!yakin) return
+
+    sessionStorage.removeItem('accessToken')
+    sessionStorage.removeItem('refreshToken')
+
+    navigate('/masuk', { replace: true })
+  }
+
   const [berita, setBerita] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -1513,10 +1527,20 @@ function AdminDashboard() {
 
   return (
     <main className="inner-page">
-      <div className="page-heading">
-        <div className="container">
-          <span className="section-eyebrow">PRM PALUR UTARA</span>
-          <h1>Kelola Website</h1>
+        <div className="page-heading">
+        <div className="container admin-heading">
+          <div>
+            <span className="section-eyebrow">PRM PALUR UTARA</span>
+            <h1>Kelola Website</h1>
+          </div>
+
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
         </div>
       </div>
 
