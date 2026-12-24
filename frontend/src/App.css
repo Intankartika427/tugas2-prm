@@ -5218,6 +5218,7 @@ body:has(.home-hero) .home-stat-content p {
     transform: none !important;
   }
 }
+
 /* Mengurangi tinggi kartu statistik tanpa mengubah lebarnya */
 body:has(.home-hero) .home-stats-grid {
   padding-top: 4px !important;
@@ -5311,4 +5312,117 @@ body:has(.home-hero) .home-stats {
 body:has(.home-hero) .home-profile {
   padding-top: 40px !important;
   margin-top: 0 !important;
+}
+
+/* STATISTIK: TIGA KARTU TERPISAH */
+body:has(.home-hero) .home-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 12px 0 !important;
+  border-radius: 0 !important;
+}
+
+body:has(.home-hero) .home-stat-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  padding: 12px 15px !important;
+  min-width: 0;
+  background: linear-gradient(120deg, #102c49, #174f78) !important;
+  border: none !important;
+  border-radius: 13px !important;
+  box-shadow: 0 5px 14px rgba(10, 35, 60, 0.13) !important;
+  text-align: left !important;
+}
+
+body:has(.home-hero) .home-stat-card:last-child {
+  border-right: none !important;
+}
+
+body:has(.home-hero) .home-stat-icon {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  border-radius: 10px !important;
+}
+
+body:has(.home-hero) .home-stat-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+body:has(.home-hero) .home-stat-content {
+  min-width: 0;
+}
+
+body:has(.home-hero) .home-stat-content strong {
+  font-size: 27px !important;
+  line-height: 1.1 !important;
+}
+
+body:has(.home-hero) .home-stat-label {
+  font-size: 12px !important;
+  margin-top: 4px !important;
+}
+
+body:has(.home-hero) .home-stat-content p {
+  font-size: 10px !important;
+  margin-top: 3px !important;
+  line-height: 1.4 !important;
+}
+
+@media (max-width: 800px) {
+  body:has(.home-hero) .home-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 8px 0 !important;
+  }
+
+  body:has(.home-hero) .home-stat-card {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 6px !important;
+    padding: 10px 4px !important;
+  }
+
+  body:has(.home-hero) .home-stat-icon {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+  }
+
+  body:has(.home-hero) .home-stat-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  body:has(.home-hero) .home-stat-content strong {
+    font-size: 21px !important;
+  }
+
+  body:has(.home-hero) .home-stat-label {
+    font-size: 10px !important;
+  }
+
+  body:has(.home-hero) .home-stat-content p {
+    font-size: 8px !important;
+  }
+}
+/* Memendekkan kartu statistik desktop */
+@media (min-width: 801px) {
+  body:has(.home-hero) .home-stat-card {
+    min-height: 100px !important;
+    padding: 14px 17px !important;
+    gap: 12px !important;
+  }
+
+  body:has(.home-hero) .home-stats-grid {
+    padding-top: 9px !important;
+    padding-bottom: 9px !important;
+  }
 }

@@ -264,7 +264,9 @@ function HomePage({ profile, onProfileLoaded }) {
               {stat.label || 'Data belum tersedia'}
             </span>
             <p>
+              {[
               
+              ][index] || ''}
             </p>
           </div>
         </article>
