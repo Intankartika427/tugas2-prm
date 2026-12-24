@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Users, CalendarCheck, Flag } from 'lucide-react'
 import {
   Routes,
   Route,
@@ -245,16 +246,32 @@ function HomePage({ profile, onProfileLoaded }) {
         </section>
 
         {/* TIGA ANGKA PENTING */}
-        <section className="home-stats">
-          <div className="container home-stats-grid">
-            {stats.map((stat, index) => (
-              <article className="home-stat-card" key={index}>
-                <strong>{stat.value || '—'}</strong>
-                <span>{stat.label || 'Data belum tersedia'}</span>
-              </article>
-            ))}
+<section className="home-stats">
+  <div className="container home-stats-grid">
+    {stats.map((stat, index) => {
+      const icons = [Users, CalendarCheck, Flag]
+      const Icon = icons[index] || Users
+
+      return (
+        <article className="home-stat-card" key={index}>
+          <div className="home-stat-icon">
+            <Icon size={30} strokeWidth={2} />
           </div>
-        </section>
+
+          <div className="home-stat-content">
+            <strong>{stat.value || '—'}</strong>
+            <span className="home-stat-label">
+              {stat.label || 'Data belum tersedia'}
+            </span>
+            <p>
+              
+            </p>
+          </div>
+        </article>
+      )
+    })}
+  </div>
+</section>
 
         {/* PROFIL */}
         <section className="home-profile section-space">

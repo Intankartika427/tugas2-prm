@@ -5062,3 +5062,253 @@ body:has(.home-hero) .home-stats-grid {
     line-height: 1.8 !important;
   }
 }
+/* ANGKA PENTING - NAVY PREMIUM */
+body:has(.home-hero) .home-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: linear-gradient(120deg, #102c49, #174f78);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 30px 20px;
+  box-shadow: 0 12px 28px rgba(10, 35, 60, 0.2);
+}
+
+body:has(.home-hero) .home-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 28px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body:has(.home-hero) .home-stat-card:last-child {
+  border-right: none;
+}
+
+body:has(.home-hero) .home-stat-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f4c75e, #dca936);
+  color: #173b5c;
+}
+
+body:has(.home-hero) .home-stat-content strong {
+  display: block;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+body:has(.home-hero) .home-stat-label {
+  display: block;
+  margin-top: 6px;
+  color: #f4c75e;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body:has(.home-hero) .home-stat-content p {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  body:has(.home-hero) .home-stats-grid {
+    grid-template-columns: 1fr;
+    padding: 12px 18px;
+  }
+
+  body:has(.home-hero) .home-stat-card {
+    padding: 18px 10px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  body:has(.home-hero) .home-stat-card:last-child {
+    border-bottom: none;
+  }
+}
+
+/* STATISTIK VERSI LEBIH RINGKAS */
+body:has(.home-hero) .home-stats-grid {
+  max-width: 1250px !important;
+  padding: 22px 18px !important;
+  border-radius: 16px !important;
+}
+
+body:has(.home-hero) .home-stat-card {
+  padding: 12px 22px !important;
+  gap: 14px !important;
+}
+
+body:has(.home-hero) .home-stat-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+}
+
+body:has(.home-hero) .home-stat-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+body:has(.home-hero) .home-stat-content strong {
+  font-size: 30px !important;
+}
+
+body:has(.home-hero) .home-stat-label {
+  font-size: 14px !important;
+}
+
+body:has(.home-hero) .home-stat-content p {
+  font-size: 11px !important;
+}
+
+@media (max-width: 800px) {
+  body:has(.home-hero) .home-stats-grid {
+    padding: 10px 14px !important;
+  }
+
+  body:has(.home-hero) .home-stat-card {
+    padding: 12px 8px !important;
+  }
+}
+
+/* STATISTIK MENEMPEL PADA BANNER */
+@media (min-width: 801px) {
+  body:has(.home-hero) .home-stats {
+    position: relative;
+    margin-top: -60px !important;
+    padding-top: 0 !important;
+    z-index: 6;
+    background: transparent !important;
+  }
+
+  body:has(.home-hero) .home-stats-grid {
+    margin-top: 0 !important;
+    transform: none !important;
+    position: relative;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(10, 35, 60, 0.22);
+  }
+}
+
+@media (max-width: 800px) {
+  body:has(.home-hero) .home-stats {
+    margin-top: -60px !important;
+    position: relative;
+    z-index: 6;
+    background: transparent !important;
+  }
+
+  body:has(.home-hero) .home-stats-grid {
+    margin-top: 0 !important;
+    transform: none !important;
+  }
+}
+/* Mengurangi tinggi kartu statistik tanpa mengubah lebarnya */
+body:has(.home-hero) .home-stats-grid {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+body:has(.home-hero) .home-stat-card {
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+body:has(.home-hero) .home-stat-icon {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+body:has(.home-hero) .home-stat-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+body:has(.home-hero) .home-stat-content strong {
+  font-size: 27px !important;
+  line-height: 1 !important;
+}
+
+body:has(.home-hero) .home-stat-label {
+  margin-top: 3px !important;
+}
+
+body:has(.home-hero) .home-stat-content p {
+  margin-top: 2px !important;
+  line-height: 1.3 !important;
+}
+
+/* TAMPILAN STATISTIK HP TETAP 3 KOLOM */
+@media (max-width: 800px) {
+  body:has(.home-hero) .home-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding: 12px 6px !important;
+    gap: 0 !important;
+  }
+
+  body:has(.home-hero) .home-stat-card {
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 7px !important;
+    padding: 8px 4px !important;
+    border-right: 1px solid rgba(255,255,255,.22) !important;
+    border-bottom: none !important;
+  }
+
+  body:has(.home-hero) .home-stat-card:last-child {
+    border-right: none !important;
+  }
+
+  body:has(.home-hero) .home-stat-icon {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 9px !important;
+  }
+
+  body:has(.home-hero) .home-stat-icon svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  body:has(.home-hero) .home-stat-content strong {
+    font-size: 23px !important;
+  }
+
+  body:has(.home-hero) .home-stat-label {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  body:has(.home-hero) .home-stat-content p {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* Merapatkan jarak statistik dengan Mengenal Organisasi */
+body:has(.home-hero) .home-stats {
+  padding-bottom: 40px !important;
+  margin-bottom: 0 !important;
+}
+
+body:has(.home-hero) .home-profile {
+  padding-top: 40px !important;
+  margin-top: 0 !important;
+}
