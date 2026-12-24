@@ -2152,8 +2152,23 @@ function AppContent() {
                       <div className="profil-card-heading">
                         <span className="profil-icon">04</span>
                         <h3>Misi</h3>
-                      </div>
-                      <p>{item.misi}</p>
+                        </div>
+                     <div className="profil-misi-list">
+                      {item.misi.split(/(?=\d+\.\s)/).map((bagian, index) =>
+                        index === 0 ? (
+                          <p className="profil-misi-pengantar" key={index}>
+                            {bagian.trim()}
+                          </p>
+                        ) : (
+                          <div className="profil-misi-item" key={index}>
+                            <span className="profil-misi-number">
+                              {String(index).padStart(2, "0")}
+                            </span>
+                            <p>{bagian.replace(/^\d+\.\s*/, "").trim()}</p>
+                          </div>
+                        )
+                      )}
+                    </div>
                     </section>
                   )}
                 </div>

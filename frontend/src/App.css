@@ -4532,3 +4532,533 @@ body:has(.home-hero) .home-stats-grid {
     padding-bottom: 85px !important;
   }
 }
+
+
+/* ==========================================
+   PROFIL ORGANISASI - REDESIGN LENGKAP
+========================================== */
+
+.profil-detail {
+  width: min(1050px, calc(100% - 40px));
+  margin: 40px auto 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* HEADER PROFIL */
+.profil-intro {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 45px 35px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 26px;
+  background: linear-gradient(130deg, #102c49, #155b91);
+  box-shadow: 0 18px 40px rgba(16,44,73,.16);
+}
+
+.profil-intro::before,
+.profil-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+}
+
+.profil-intro::before {
+  width: 300px;
+  height: 300px;
+  top: -160px;
+  right: -70px;
+}
+
+.profil-intro::after {
+  width: 240px;
+  height: 240px;
+  bottom: -150px;
+  left: -60px;
+}
+
+.profil-intro .section-eyebrow {
+  margin-bottom: 20px;
+  padding: 9px 18px;
+  border-radius: 30px;
+  background: rgba(229,184,63,.17);
+  color: #f5d47d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profil-intro h2 {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #fff;
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  text-align: center;
+}
+
+.profil-jenis {
+  margin: 18px 0 0;
+  color: #dce9f5;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* KARTU INFORMASI */
+.profil-info-card {
+  position: relative;
+  padding: 32px 35px;
+  overflow: hidden;
+  border: 1px solid #e6edf3;
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 9px 28px rgba(16,44,73,.055);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.profil-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 17px 35px rgba(16,44,73,.10);
+}
+
+/* JUDUL KARTU */
+.profil-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 21px;
+}
+
+.profil-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 49px;
+  height: 49px;
+  place-items: center;
+  border-radius: 15px;
+  background: #eaf2f8;
+  color: #155b91;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.profil-card-heading h3 {
+  margin: 0;
+  color: #102c49;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.profil-info-card > p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.95;
+  text-align: justify;
+}
+
+/* AKSEN WARNA SETIAP BAGIAN */
+.profil-deskripsi {
+  border-top: 4px solid #155b91;
+}
+
+.profil-detail > .profil-info-card:not(.profil-deskripsi):not(.profil-visi):not(.profil-misi) {
+  border-top: 4px solid #e5b83f;
+}
+
+.profil-visi {
+  border-top: 4px solid #269b83;
+  background: linear-gradient(135deg,#fff,#f3faf7);
+}
+
+.profil-visi .profil-icon {
+  color: #21866f;
+  background: #e3f4ed;
+}
+
+.profil-misi {
+  border-top: 4px solid #d5a33b;
+  background: linear-gradient(135deg,#fff,#fffbf1);
+}
+
+.profil-misi .profil-icon {
+  color: #aa7a1c;
+  background: #fff1d0;
+}
+
+/* RESPONSIF HP */
+@media (max-width: 800px) {
+  .profil-detail {
+    width: calc(100% - 30px);
+    margin: 25px auto 50px;
+    gap: 18px;
+  }
+
+  .profil-intro {
+    min-height: 220px;
+    padding: 35px 20px;
+    border-radius: 20px;
+  }
+
+  .profil-intro h2 {
+    font-size: 27px;
+    line-height: 1.3;
+  }
+
+  .profil-jenis {
+    font-size: 13px;
+  }
+
+  .profil-info-card {
+    padding: 24px 20px;
+    border-radius: 17px;
+  }
+
+  .profil-card-heading {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .profil-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .profil-card-heading h3 {
+    font-size: 18px;
+  }
+
+  .profil-info-card > p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+
+/* ==========================================
+   PROFIL PRM - BLUE TO TEAL PREMIUM DESIGN
+========================================== */
+
+/* HEADER IDENTITAS */
+.profil-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(
+    125deg,
+    #155b91 0%,
+    #1685a0 55%,
+    #28a99e 100%
+  ) !important;
+  border: 1px solid rgba(255,255,255,.35);
+  box-shadow:
+    0 15px 35px rgba(21,91,145,.20),
+    0 25px 55px rgba(30,150,153,.12);
+}
+
+.profil-intro::before {
+  width: 310px;
+  height: 310px;
+  top: -155px;
+  right: -65px;
+  border: 35px solid rgba(255,255,255,.09);
+  box-shadow: 0 0 0 25px rgba(255,255,255,.035);
+}
+
+.profil-intro::after {
+  width: 200px;
+  height: 200px;
+  bottom: -115px;
+  left: -65px;
+  border: 25px solid rgba(255,255,255,.10);
+}
+
+.profil-intro .section-eyebrow {
+  background: rgba(255,255,255,.17);
+  color: #ffe7a3;
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.profil-intro h2 {
+  color: #fff;
+  text-shadow: 0 3px 15px rgba(0,40,65,.12);
+}
+
+/* KARTU INFORMASI */
+.profil-info-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 34px 36px;
+  border: 1px solid #e5eef3;
+  border-radius: 23px;
+  background: linear-gradient(145deg,#ffffff 65%,#f5fafc 100%);
+  box-shadow:
+    0 5px 12px rgba(16,44,73,.035),
+    0 15px 35px rgba(16,44,73,.075),
+    0 28px 45px rgba(16,44,73,.035);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+/* GELEMBUNG DEKORATIF */
+.profil-info-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  top: -75px;
+  right: -55px;
+  border-radius: 50%;
+  background: rgba(32,148,163,.055);
+  box-shadow:
+    0 0 0 18px rgba(32,148,163,.025),
+    0 0 0 38px rgba(32,148,163,.018);
+}
+
+.profil-info-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 75px;
+  height: 75px;
+  bottom: -38px;
+  left: 35%;
+  border-radius: 50%;
+  background: rgba(229,184,63,.07);
+}
+
+.profil-info-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 9px 18px rgba(16,44,73,.06),
+    0 22px 42px rgba(16,44,73,.11),
+    0 35px 55px rgba(16,44,73,.045);
+}
+
+/* JUDUL KARTU */
+.profil-card-heading {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.profil-card-heading h3 {
+  color: #174d70;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.6px;
+}
+
+/* LENCANA NOMOR */
+.profil-icon {
+  width: 49px;
+  height: 49px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#e2f3f8,#d9f3ed);
+  color: #168b91;
+  box-shadow: 0 5px 13px rgba(22,139,145,.12);
+  border: 1px solid rgba(22,139,145,.10);
+}
+
+/* ISI TEKS */
+.profil-info-card > p {
+  position: relative;
+  z-index: 1;
+  color: #5b6f80;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+/* DESKRIPSI - BIRU */
+.profil-deskripsi {
+  border-top: 4px solid #278eaf;
+  border-left: 1px solid #e5eef3;
+}
+
+.profil-deskripsi .profil-icon {
+  background: linear-gradient(135deg,#e1f2fa,#d9edf6);
+  color: #237ba3;
+}
+
+/* SEJARAH - TOSKA */
+.profil-detail > .profil-info-card:not(.profil-deskripsi):not(.profil-visi):not(.profil-misi) {
+  border-top: 4px solid #26a69a;
+}
+
+.profil-detail > .profil-info-card:not(.profil-deskripsi):not(.profil-visi):not(.profil-misi) .profil-icon {
+  background: linear-gradient(135deg,#dff6ef,#d5f0ec);
+  color: #218e83;
+}
+
+/* VISI - HIJAU TOSKA */
+.profil-visi {
+  border-top: 4px solid #36a88c;
+  background: linear-gradient(135deg,#ffffff,#f0faf6);
+}
+
+.profil-visi .profil-icon {
+  background: linear-gradient(135deg,#dff6ed,#ccefe4);
+  color: #21866f;
+}
+
+/* TAMPILAN POIN MISI PROFIL */
+.profil-misi-pengantar {
+  margin-bottom: 24px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.profil-misi-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.profil-misi-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #e3edf0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff, #f2f9f8);
+  box-shadow: 0 7px 18px rgba(20, 55, 75, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profil-misi-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(20, 55, 75, 0.13);
+}
+
+.profil-misi-number {
+  display: flex;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #fff0c7;
+  color: #a97816;
+  font-weight: 800;
+}
+
+.profil-misi-item p {
+  margin: 0;
+  color: #64748b;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .profil-misi-list {
+    grid-template-columns: 1fr;
+  }
+}
+.profil-misi-pengantar {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+}
+/* Nomor poin misi: bulat biru teal */
+.profil-misi-number {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #155b91, #28a99e);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(21, 91, 145, 0.2);
+}
+
+/* Menyamakan ukuran font isi profil */
+.profil-deskripsi > p,
+.profil-info-card:not(.profil-misi) > p,
+.profil-visi > p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Samakan warna Misi dengan Sejarah */
+.profil-misi {
+  border-top: 3px solid #28a99e !important;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f2faf9 100%
+  ) !important;
+}
+
+/* Kotak nomor 04 pada judul Misi */
+.profil-misi .profil-card-heading .profil-icon {
+  background: #d9f3ed !important;
+  color: #238b7c !important;
+  border: 1px solid #c5e9df;
+  box-shadow: 0 4px 12px rgba(35, 139, 124, 0.12);
+}
+/* Misi menggunakan warna biru seperti nomor poin */
+.profil-misi {
+  border-top: 3px solid #155b91 !important;
+  background: linear-gradient(135deg, #ffffff, #f1f6fc) !important;
+}
+
+.profil-misi .profil-card-heading .profil-icon {
+  background: linear-gradient(135deg, #155b91, #28a99e) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(21, 91, 145, 0.2) !important;
+}
+/* Samakan tampilan Deskripsi, Sejarah, dan Visi dengan Misi */
+.profil-info-card:not(.profil-misi) {
+  border-top: 3px solid #155b91 !important;
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #f1f6fc
+  ) !important;
+}
+
+/* Nomor judul Deskripsi, Sejarah, dan Visi */
+.profil-info-card:not(.profil-misi) .profil-card-heading .profil-icon {
+  background: linear-gradient(135deg, #155b91, #28a99e) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(21, 91, 145, 0.2) !important;
+}
+
+/* Samakan ukuran font isi profil pada HP */
+@media (max-width: 700px) {
+  .profil-deskripsi p,
+  .profil-info-card:not(.profil-misi) > p,
+  .profil-visi p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+    font-weight: 400 !important;
+  }
+
+  .profil-misi-pengantar,
+  .profil-misi-item p {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+  }
+}
