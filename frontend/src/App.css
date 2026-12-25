@@ -5426,3 +5426,54 @@ body:has(.home-hero) .home-stat-content p {
     padding-bottom: 9px !important;
   }
 }
+
+/* =====================================
+   FIX KARTU PENGURUS - 2 KOLOM DI HP
+===================================== */
+
+/* Paksa container kartu pengurus menjadi 2 kolom */
+body:has(.pengurus-photo) .data-grid,
+body:has(.pengurus-photo) .data-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+/* Ukuran kartu */
+.data-card:has(.pengurus-photo) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px !important;
+}
+
+/* Foto */
+.data-card:has(.pengurus-photo) .pengurus-photo {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+}
+
+/* Nama pengurus */
+.data-card:has(.pengurus-photo) .pengurus-card-content h2 {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Jabatan dan periode */
+.data-card:has(.pengurus-photo) .pengurus-card-content p,
+.data-card:has(.pengurus-photo) .pengurus-card-content small {
+  font-size: 11px;
+}
+
+/* Tablet dan desktop */
+@media (min-width: 768px) {
+  body:has(.pengurus-photo) .data-grid,
+  body:has(.pengurus-photo) .data-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+

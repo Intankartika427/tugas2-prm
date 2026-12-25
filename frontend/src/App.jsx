@@ -2034,7 +2034,18 @@ function Footer({ profile }) {
         <div>
           <h3>Hubungi Kami</h3>
           {profile?.nomor_telepon && <p>{profile.nomor_telepon}</p>}
-          {profile?.email && <p>{profile.email}</p>}
+          {profile?.email && (
+            <p>
+              <a
+                href={`mailto:${profile.email}`}
+                className="footer-email"
+              >
+                {profile.email}
+              </a>
+            </p>
+          )}
+          
+
         </div>
 
         <div>
