@@ -22,10 +22,9 @@ services:
       dockerfile: Dockerfile
     container_name: prm-api
     restart: unless-stopped
-    env_file:
-      - ./backend/.env
     environment:
       PORT: 8000
+      DJANGO_SECRET_KEY: "local-docker-development-key-change-before-production"
       DJANGO_DEBUG: "False"
       DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,api"
       DATABASE_URL: "postgresql://prm_user:prm_password_local@db:5432/prm_db"
