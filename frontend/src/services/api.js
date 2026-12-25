@@ -1,6 +1,37 @@
 
 const API_URL = import.meta.env.VITE_API_URL
 
+function normalizeMediaUrls(value) {
+  if (typeof value === 'string') {
+    try {
+      const url = new URL(value, window.location.origin)
+
+      if (url.pathname.startsWith('/media/')) {
+        return `${window.location.origin}${url.pathname}${url.search}${url.hash}`
+      }
+    } catch {
+      return value
+    }
+
+    return value
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(normalizeMediaUrls)
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        key,
+        normalizeMediaUrls(item),
+      ])
+    )
+  }
+
+  return value
+}
+
 if (!API_URL) {
   throw new Error('VITE_API_URL belum diatur di file .env')
 }
@@ -83,5 +114,5 @@ export async function apiFetch(endpoint, options = {}) {
     throw error
   }
 
-  return data
+  return normalizeMediaUrls(data)
 }

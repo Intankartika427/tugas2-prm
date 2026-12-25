@@ -9,6 +9,8 @@ venv/
 # Django
 staticfiles/
 media/
+!backend/media/
+!backend/media/**
 
 # Environment
 .env

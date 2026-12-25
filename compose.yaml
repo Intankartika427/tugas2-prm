@@ -1,0 +1,62 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: prm-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: prm_db
+      POSTGRES_USER: prm_user
+      POSTGRES_PASSWORD: prm_password_local
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prm_user -d prm_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: prm-api
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: 8000
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,api"
+      DATABASE_URL: "postgresql://prm_user:prm_password_local@db:5432/prm_db"
+      CORS_ALLOWED_ORIGINS: "http://localhost:3000"
+      CSRF_TRUSTED_ORIGINS: "http://localhost:3000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+      gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:8000/api"
+    container_name: prm-web
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    volumes:
+      - media_data:/usr/share/nginx/html/media:ro
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  media_data:

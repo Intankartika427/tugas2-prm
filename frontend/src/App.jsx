@@ -533,62 +533,74 @@ function BeritaPage() {
   const keyword = searchParams.get('q') || ''
   const currentPage = Math.max(1, Number(searchParams.get('page')) || 1)
 
-  const [searchInput, setSearchInput] = useState(keyword)
-  const [items, setItems] = useState([])
-  const [count, setCount] = useState(0)
-  const [next, setNext] = useState(null)
-  const [previous, setPrevious] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
 
-  useEffect(() => {
-    setSearchInput(keyword)
-  }, [keyword])
+const [searchState, setSearchState] = useState({
+  keyword,
+  value: keyword,
+})
 
-  useEffect(() => {
-    let active = true
+const searchInput =
+  searchState.keyword === keyword
+    ? searchState.value
+    : keyword
 
-    setLoading(true)
-    setError('')
+const [items, setItems] = useState([])
+const [count, setCount] = useState(0)
+const [next, setNext] = useState(null)
+const [previous, setPrevious] = useState(null)
+const [loading, setLoading] = useState(true)
+const [error, setError] = useState('')
 
-    const query = new URLSearchParams()
-    query.set('page', currentPage)
+useEffect(() => {
+  let active = true
 
-    if (keyword.trim()) {
-      query.set('search', keyword.trim())
-    }
+  const query = new URLSearchParams()
+  query.set('page', currentPage)
 
-    apiFetch(`/berita/?${query.toString()}`)
-      .then((data) => {
-        if (!active) return
+  if (keyword.trim()) {
+    query.set('search', keyword.trim())
+  }
 
-        setItems(getItems(data))
-        setCount(data.count || 0)
-        setNext(data.next)
-        setPrevious(data.previous)
-      })
-      .catch((err) => {
-         if (active) {
-          setItems([])
-          setCount(0)
-          setNext(null)
-          setPrevious(null)
+  Promise.resolve()
+    .then(() => {
+      if (!active) return null
 
-          if (currentPage > 1) {
-            setError('')
-          } else {
-            setError('Berita belum dapat dimuat. Silakan coba lagi.')
-          }
-        }
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
+      setLoading(true)
+      setError('')
 
-    return () => {
-      active = false
-    }
-  }, [keyword, currentPage])
+      return apiFetch(`/berita/?${query.toString()}`)
+    })
+    .then((data) => {
+      if (!active || !data) return
+
+      setItems(getItems(data))
+      setCount(data.count || 0)
+      setNext(data.next)
+      setPrevious(data.previous)
+    })
+    .catch(() => {
+      if (!active) return
+
+      setItems([])
+      setCount(0)
+      setNext(null)
+      setPrevious(null)
+
+      if (currentPage > 1) {
+        setError('')
+      } else {
+        setError('Berita belum dapat dimuat. Silakan coba lagi.')
+      }
+    })
+    .finally(() => {
+      if (active) setLoading(false)
+    })
+
+  return () => {
+    active = false
+  }
+}, [keyword, currentPage])
+
 
   function handleSearch(event) {
     event.preventDefault()
@@ -622,7 +634,12 @@ function BeritaPage() {
             type="search"
             placeholder="Cari berita..."
             value={searchInput}
-            onChange={(event) => setSearchInput(event.target.value)}
+            onChange={(event) =>
+              setSearchState({
+                keyword,
+                value: event.target.value,
+              })
+            }
             aria-label="Cari berita"
           />
           <button type="submit">Cari</button>
@@ -704,28 +721,32 @@ function BeritaDetailPage() {
       'Informasi kegiatan Pimpinan Ranting Muhammadiyah Palur Utara.'
   )
 
-  useEffect(() => {
-    let active = true
+    useEffect(() => {
+      let active = true
 
-    setLoading(true)
-    setError('')
-    setBerita(null)
+      Promise.resolve().then(() => {
+        if (!active) return
 
-    apiFetch(`/berita/${slug}/`)
-      .then((data) => {
-        if (active) setBerita(data)
-      })
-      .catch(() => {
-        if (active) setError('Berita tidak ditemukan atau gagal dimuat.')
-      })
-      .finally(() => {
-        if (active) setLoading(false)
+        setLoading(true)
+        setError('')
+        setBerita(null)
+
+        return apiFetch(`/berita/${slug}/`)
+          .then((data) => {
+            if (active) setBerita(data)
+          })
+          .catch(() => {
+            if (active) setError('Berita tidak ditemukan atau gagal dimuat.')
+          })
+          .finally(() => {
+            if (active) setLoading(false)
+          })
       })
 
-    return () => {
-      active = false
-    }
-  }, [slug])
+      return () => {
+        active = false
+      }
+    }, [slug])
 
   useEffect(() => {
     let active = true
@@ -820,13 +841,16 @@ function ProgramDetailPage() {
   )
 
   useEffect(() => {
-    let active = true
+  let active = true
+
+  Promise.resolve().then(() => {
+    if (!active) return
 
     setLoading(true)
     setError('')
     setProgram(null)
 
-    apiFetch(`/layanan/${slug}/`)
+    return apiFetch(`/layanan/${slug}/`)
       .then((data) => {
         if (active) setProgram(data)
       })
@@ -836,11 +860,12 @@ function ProgramDetailPage() {
       .finally(() => {
         if (active) setLoading(false)
       })
+  })
 
-    return () => {
-      active = false
-    }
-  }, [slug])
+  return () => {
+    active = false
+  }
+}, [slug])
 
   if (loading) {
     return (
@@ -1364,9 +1389,19 @@ function AdminDashboard() {
   }
 
   useEffect(() => {
+  let active = true
+
+  Promise.resolve().then(() => {
+    if (!active) return
+
     loadBerita()
     loadPesanMasuk()
-  }, [])
+  })
+
+  return () => {
+    active = false
+  }
+}, [])
 
   function resetForm() {
     setForm({
@@ -1951,21 +1986,7 @@ function AdminDashboard() {
   )
 }
 
-function SimplePage({ title, description }) {
-  return (
-    <main className="inner-page">
-      <div className="page-heading">
-        <div className="container">
-          <span className="section-eyebrow">PRM PALUR UTARA</span>
-          <h1>{title}</h1>
-        </div>
-      </div>
-      <div className="container page-content">
-        <p>{description}</p>
-      </div>
-    </main>
-  )
-}
+
 
 function NotFoundPage() {
   usePageMeta(
@@ -2077,17 +2098,18 @@ function Footer({ profile }) {
   )
 }
 
+
 function ProtectedRoute({ children }) {
-  const [status, setStatus] = useState('checking')
+  const [status, setStatus] = useState(() =>
+    sessionStorage.getItem('accessToken')
+      ? 'checking'
+      : 'denied'
+  )
 
   useEffect(() => {
     const token = sessionStorage.getItem('accessToken')
 
-    if (!token) {
-      setStatus('denied')
-      return
-    }
-
+    if (!token) return
     let active = true
 
     apiFetch('/kelola/pesan/', { token })
