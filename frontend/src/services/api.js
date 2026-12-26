@@ -4,10 +4,10 @@ const API_URL = import.meta.env.VITE_API_URL
 function normalizeMediaUrls(value) {
   if (typeof value === 'string') {
     try {
-      const url = new URL(value, window.location.origin)
+      const url = new URL(value, API_URL)
 
       if (url.pathname.startsWith('/media/')) {
-        return `${window.location.origin}${url.pathname}${url.search}${url.hash}`
+        return url.href
       }
     } catch {
       return value
