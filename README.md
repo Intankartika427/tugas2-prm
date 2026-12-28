@@ -8,7 +8,7 @@ Website resmi **Pimpinan Ranting Muhammadiyah (PRM) Palur Utara** yang dikembang
 
 | No. | Nama | NIM |
 | :-: | ---- | --- |
-| 1 | Intan Kartika Sari | L200240001 |
+| 1 | Intan Kartika Sari | L200240006 |
 | 2 | Zola Icha Shafira | L200240032 |
 
 ---
