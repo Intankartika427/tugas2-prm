@@ -88,7 +88,7 @@ if DATABASE_URL:
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=0,
-            ssl_require=True,
+            ssl_require=os.environ.get("DB_SSL_REQUIRE", "False").lower() == "true",
         )
     }
 else:
@@ -98,7 +98,6 @@ else:
             "NAME": BASE_DIR / "db.sqlite3",
         }
     }
-
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

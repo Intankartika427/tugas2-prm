@@ -7,6 +7,16 @@ function normalizeMediaUrls(value) {
       const url = new URL(value, API_URL)
 
       if (url.pathname.startsWith('/media/')) {
+        // Docker lokal: gambar dilayani oleh Nginx frontend.
+        if (
+          url.hostname === 'localhost' &&
+          url.port === '8000' &&
+          window.location.hostname === 'localhost' &&
+          window.location.port === '3000'
+        ) {
+          return `${window.location.origin}${url.pathname}${url.search}${url.hash}`
+        }
+
         return url.href
       }
     } catch {
