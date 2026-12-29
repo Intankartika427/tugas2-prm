@@ -1,6 +1,7 @@
 # Website PRM Palur Utara
 
-Website resmi **Pimpinan Ranting Muhammadiyah (PRM) Palur Utara** yang dikembangkan untuk menyajikan informasi organisasi, pengurus, program kerja, berita, agenda kegiatan, galeri, dan informasi terkait lainnya. Website ini dilengkapi dengan halaman pengelolaan agar staf dapat mengelola konten organisasi.
+Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336) 
+> Website ini dibuat untuk tugas kuliah, bukan website resmi **Pimpinan Ranting Muhammadiyah (PRM) Palur Utara** . Platform ini dirancang untuk menyajikan informasi organisasi, pengurus, program kerja, berita, agenda kegiatan, galeri, dan informasi terkait lainnya. Selain itu, tersedia halaman pengelolaan yang memungkinkan staf mengatur dan memperbarui konten organisasi.
 
 ---
 
